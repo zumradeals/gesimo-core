@@ -19,6 +19,7 @@
         <p class="aide-l">{{ $r->nom }} · {{ $r->commune }}@if($r->quartier), {{ $r->quartier }}@endif · jusqu'à {{ $u->capacite }} personne{{ $u->capacite > 1 ? 's' : '' }}
             @if($resumeAvis['nombre'] > 0) · <x-ui.etoiles :note="$resumeAvis['moyenne']" /> {{ number_format($resumeAvis['moyenne'], 1, ',', '') }} ({{ $resumeAvis['nombre'] }}) @endif</p>
 
+        @if($r->estPubliee())<p class="aide-l"><a class="lien-fl" href="{{ route('etablissement', ['residence' => $r->id, 'arrivee' => $arrivee, 'depart' => $depart, 'personnes' => $personnes]) }}">Voir l’établissement et choisir plusieurs hébergements →</a></p>@endif
         @if($r->gerant->profilGerant && $r->estPubliee())<p class="aide-l">Proposé par <a class="font-bold text-marque-600 underline" href="{{ route('hebergeur', $r->gerant->profilGerant->slug) }}">{{ $r->gerant->profilGerant->nom_public }} · Voir ses autres offres →</a>@if($r->gerant->profilGerant->estCertifie()) <span class="pg-badge or">✓ Gérant certifié</span>@endif</p>@endif
         <div class="galerie {{ $photos->count() < 2 ? 'seule' : '' }}">
             @forelse($photos as $p)
