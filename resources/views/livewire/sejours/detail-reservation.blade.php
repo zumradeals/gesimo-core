@@ -24,7 +24,7 @@
 <div class="mr-page">
     <p class="fil"><a href="{{ route('mes-reservations') }}">← Mes réservations</a> › Réservation n° {{ $r->id }}</p>
     <div class="mr-entete"><div>
-        <div class="mr-titre"><h1>{{ $u->nom }}</h1>@if($r->statut === S::EnAttente)<span class="mr-badge att">En attente de paiement</span>@else<x-ui.badge-statut :statut="$r->statut" />@endif</div>
+        <div class="mr-titre"><h1>{{ $r->libelleUnites() }}</h1>@if($r->statut === S::EnAttente)<span class="mr-badge att">En attente de paiement</span>@else<x-ui.badge-statut :statut="$r->statut" />@endif</div>
         <p class="petit">{{ $res->nom }} · {{ $res->commune }}@if($res->quartier), {{ $res->quartier }}@endif @if($arrivee) · {{ $arrivee }}@endif</p>
     </div></div>
     @if($info)<x-ui.alerte type="succes">{{ $info }}</x-ui.alerte>@endif

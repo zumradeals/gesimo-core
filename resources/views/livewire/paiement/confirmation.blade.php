@@ -27,7 +27,7 @@
             </section>
             <section class="carte-p"><h2>Votre séjour</h2>
                 <div class="res-item"><div style="width:100px;flex:none"><x-ui.photo :photo="$u->photos->first() ?? $res->photos->first()" classe="h-20" :alt="'Photo de '.$u->nom" /></div>
-                    <div class="ri"><b>{{ $u->nom }}</b><span class="petit">{{ $res->nom }} · {{ $res->commune }}@if($res->quartier), {{ $res->quartier }}@endif</span></div></div>
+                    <div class="ri"><b>{{ $r->libelleUnites() }}</b><span class="petit">{{ $res->nom }} · {{ $res->commune }}@if($res->quartier), {{ $res->quartier }}@endif</span></div></div>
                 <div class="ligne"><span>Arrivée</span><span>{{ $r->date_arrivee->translatedFormat('D j M Y') }}</span></div>
                 <div class="ligne"><span>Départ</span><span>{{ $r->date_depart->translatedFormat('D j M Y') }}@if($r->heure_depart) <small class="petit">avant {{ \App\Sejours\Services\ReglesSejour::heureLisible($r->heure_depart) }}</small>@endif</span></div>
                 <div class="ligne"><span>Déjà payé en ligne</span><b style="color:#116b2b">{{ $fr($paiement->montant) }}</b></div>

@@ -30,7 +30,7 @@
             @if($aFaire['type'] === 'paiement')
                 <span class="mr-surtitre">À faire en premier</span>
                 <h2>Payez pour garder vos dates</h2>
-                <p>{{ $f->unite->nom }}, {{ $f->unite->residence->commune }} : vos dates sont gardées encore <b>{{ $reste($f) }}</b>. Passé ce délai, elles sont libérées.</p>
+                <p>{{ $f->libelleUnites() }}, {{ $f->unite->residence->commune }} : vos dates sont gardées encore <b>{{ $reste($f) }}</b>. Passé ce délai, elles sont libérées.</p>
                 <a href="{{ route('payer', $f) }}" data-reseau class="btn-pl grand">Payer {{ $fcfa($f->acompte) }}</a>
             @elseif($aFaire['type'] === 'piece')
                 <span class="mr-surtitre">À faire en premier</span>
@@ -53,7 +53,7 @@
             <a href="{{ route('reservation.detail', $r) }}" class="mr-photo" tabindex="-1" aria-hidden="true"><x-ui.photo :photo="$u->photos->first() ?? $res->photos->first()" classe="h-[110px]" :alt="'Photo de '.$u->nom" /></a>
             <div class="mr-corps">
                 <div class="mr-haut">
-                    <h3><a href="{{ route('reservation.detail', $r) }}">{{ $u->nom }}</a></h3>
+                    <h3><a href="{{ route('reservation.detail', $r) }}">{{ $r->libelleUnites() }}</a></h3>
                     @if($r->statut === S::EnAttente)<span class="mr-badge att">En attente de paiement</span>@else<x-ui.badge-statut :statut="$r->statut" />@endif
                 </div>
                 <span class="petit">{{ $res->nom }} · {{ $res->commune }} · n° {{ $r->id }}</span>

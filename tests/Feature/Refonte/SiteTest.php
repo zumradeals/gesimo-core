@@ -38,8 +38,8 @@ beforeEach(function () {
 
 it('l’accueil présente uniquement les annonces publiées et les avis réels', function () {
     $this->get('/')->assertOk()
-        ->assertSee('Un lieu à vous.')->assertSee('De la recherche à l’arrivée, simplement.')->assertSee('Devenir gérant partenaire')
-        ->assertDontSee('Logements à la une')->assertDontSee('La Côte d’Ivoire, à votre rythme.')->assertDontSee('Ce que disent nos voyageurs');
+        ->assertSee('Votre séjour')->assertSee('commence <em>ici.</em>', false)->assertSee('De la recherche à l’arrivée, simplement.')->assertSee('Devenir gérant partenaire')
+        ->assertDontSee('Logements à la une')->assertDontSee('Explorez la Côte d’Ivoire.')->assertDontSee('Ce que disent nos voyageurs');
 });
 
 it('la page d\'accueil montre les vrais logements, communes et avis', function () {
@@ -49,8 +49,8 @@ it('la page d\'accueil montre les vrais logements, communes et avis', function (
     Avis::create(['reservation_id' => $reservation->id, 'client_id' => $reservation->client_id, 'note' => 5, 'commentaire' => 'Séjour parfait, merci beaucoup.']);
 
     $this->get('/')->assertOk()
-        ->assertSee('À chaque séjour, son cadre.')->assertSee($unite->nom)->assertSee("18\u{202F}000")
-        ->assertSee('La Côte d’Ivoire, à votre rythme.')->assertSee('Cocody')
+        ->assertSee('Découvrez nos logements')->assertSee($unite->nom)->assertSee("18\u{202F}000")
+        ->assertSee('Explorez la Côte d’Ivoire.')->assertSee('Cocody')
         ->assertSee('Ce que disent nos voyageurs')->assertSee('Séjour parfait, merci beaucoup.');
 });
 
@@ -272,7 +272,7 @@ it('l’accueil sépare six annonces à la une de six offres ordinaires sans dou
                 'prix' => 10000, 'offre' => 'Essai', 'jours' => 7, 'statut' => 'active']);
         }
     }
-    $reponse = $this->get('/')->assertOk()->assertSee('Logements à la une')->assertSee('À chaque séjour, son cadre.');
+    $reponse = $this->get('/')->assertOk()->assertSee('Logements à la une')->assertSee('Découvrez nos logements');
     $dom = new DOMDocument;
     @$dom->loadHTML('<?xml encoding="utf-8" ?>'.$reponse->getContent());
     $xpath = new DOMXPath($dom);
@@ -294,7 +294,7 @@ it('l’accueil sépare six annonces à la une de six offres ordinaires sans dou
 
 it('un petit catalogue conserve une carte ordinaire sans inventer six annonces ni sponsor', function () {
     $u = creerLogement();
-    $reponse = $this->get('/')->assertOk()->assertDontSee('Logements à la une')->assertSee('À chaque séjour, son cadre.');
+    $reponse = $this->get('/')->assertOk()->assertDontSee('Logements à la une')->assertSee('Découvrez nos logements');
     expect(substr_count($reponse->getContent(), 'data-logement="'))->toBe(1)
         ->and(Unite::count())->toBe(1);
 });

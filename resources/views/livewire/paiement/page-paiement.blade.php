@@ -13,7 +13,7 @@
         <div class="col-g">
             <section class="carte-p"><h2>Votre séjour</h2>
                 <div class="res-item"><div style="width:100px;flex:none"><x-ui.photo :photo="$u->photos->first() ?? $u->residence->photos->first()" classe="h-20" :alt="'Photo de '.$u->nom" /></div>
-                    <div class="ri"><b>{{ $u->nom }}</b><span class="petit">{{ $u->residence->nom }}, {{ $u->residence->commune }}</span><span>{{ $r->date_arrivee->translatedFormat('j M') }} → {{ $r->date_depart->translatedFormat('j M Y') }} ({{ $r->nombre_nuits ?? $r->date_arrivee->diffInDays($r->date_depart) }} nuits)</span></div></div>
+                    <div class="ri"><b>{{ $r->libelleUnites() }}</b><span class="petit">{{ $u->residence->nom }}, {{ $u->residence->commune }}</span><span>{{ $r->date_arrivee->translatedFormat('j M') }} → {{ $r->date_depart->translatedFormat('j M Y') }} ({{ $r->nombre_nuits ?? $r->date_arrivee->diffInDays($r->date_depart) }} nuits)</span></div></div>
                 @if($r->nom_client)<div class="ligne"><span>Voyageur</span><span>{{ $r->nom_client }}@if($r->motif_sejour) · {{ \App\Sejours\Enums\MotifSejour::from($r->motif_sejour)->libelle() }}@endif</span></div>@endif
                 <div class="ligne"><span>Total du séjour</span><span>{{ $fr($r->montant_total) }}</span></div>
                 @if($resteAuGerant > 0)<div class="ligne"><span>À régler au gérant à l'arrivée</span><span>{{ $fr($resteAuGerant) }}</span></div>@endif

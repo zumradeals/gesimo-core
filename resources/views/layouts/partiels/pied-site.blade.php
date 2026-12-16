@@ -22,17 +22,17 @@
     <div class="cont">
         @if(request()->routeIs('accueil'))
         <div class="ah-footer">
-            <x-ui.logo :clair="true" />
+            <a class="av3-brand av3-brand-light" href="{{ route('accueil') }}"><strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
             <nav aria-label="Liens du pied de page">
                 <a href="{{ route('recherche') }}">Logements</a>
                 <a href="{{ route('faq') }}">Aide</a>
                 <a href="{{ route('contact') }}">Contact</a>
                 <a href="{{ route('conditions') }}">Conditions générales</a>
             </nav>
-            <small>© {{ now()->year }} {{ Marque::nom() }}</small>
+            <small>© {{ now()->year }} AVELIS</small>
         </div>
         <div class="ah-footer-infos">
-            <nav aria-label="Informations légales"><a href="{{ route('confidentialite') }}">Confidentialité</a> · <a href="{{ route('mentions-legales') }}">Mentions légales</a></nav>
+            <a href="https://cetsarl.dgafrique.com">Pôle Immobilier &amp; Patrimoine · C.E.T SARL</a><nav aria-label="Informations légales"><a href="{{ route('confidentialite') }}">Confidentialité</a> · <a href="{{ route('mentions-legales') }}">Mentions légales</a></nav>
             @if($tel || $mail || $adresse || $wa || $reseaux || $legale)
             <details><summary>Coordonnées et informations de l’éditeur</summary>
                 <div class="f-contact">
@@ -49,8 +49,8 @@
         @else
         <div class="f-haut">
             <div class="f-col f-marque">
-                <x-ui.logo :clair="true" />
-                <p>{{ Marque::slogan() ?: 'Des séjours meublés en Côte d’Ivoire, avec des informations claires pour choisir en confiance.' }}</p>
+                <a class="av3-brand av3-brand-light" href="{{ route('accueil') }}"><strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
+                <p>{{ Marque::slogan() ?: 'Des séjours qui vous ressemblent, en Côte d’Ivoire.' }}</p>
                 <div class="f-contact">
                     @if($adresse)<div><x-ui.icone nom="pin" classe="ic" /> {{ $adresse }}</div>@endif
                     @if($tel)<div><x-ui.icone nom="tel" classe="ic" /> <a href="{{ Marque::lienTelephone($tel) }}">{{ $tel }}</a></div>@endif

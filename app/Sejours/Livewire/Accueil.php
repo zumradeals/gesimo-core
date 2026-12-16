@@ -16,7 +16,7 @@ use Livewire\Component;
  * Les offres réservables, communes et avis viennent de la plateforme.
  * Aucun exemple fictif ne complète les annonces publiées.
  */
-#[Title('Résidences meublées en Côte d\'Ivoire')]
+#[Title('Hébergements et séjours en Côte d\'Ivoire')]
 class Accueil extends Component
 {
     public function render()
