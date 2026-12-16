@@ -100,7 +100,7 @@
                     @endphp
                     <article class="lo-card" wire:key="logement-{{ $u->id }}" data-logement="{{ $u->id }}">
                         <div class="lo-photo"><a href="{{ $lien }}" tabindex="-1" aria-hidden="true"><x-ui.photo :photo="$u->photos->first() ?? $r->photos->first()" classe="h-full" :plat="true" :alt="'Photo de '.$u->nom" sizes="(max-width: 520px) 92vw, (max-width: 1150px) 40vw, 24vw" /></a>@if($ligne['sponsorise'])<span class="lo-sponsored">Sponsorisé</span>@endif</div>
-                        <div class="lo-card-body"><h3><a href="{{ $lien }}">{{ $u->nom }}</a></h3><p class="av3-establishment">{{ $r->nom }}</p>
+                        <div class="lo-card-body"><h3><a href="{{ $lien }}">{{ $u->nom }}</a></h3><p class="av3-establishment"><a class="lien-fl" href="{{ route('etablissement', ['residence' => $r->id, 'arrivee' => $nuitsRecherche !== null ? $arrivee : '', 'depart' => $nuitsRecherche !== null ? $depart : '', 'personnes' => $personnes]) }}">{{ $r->nom }} · Voir l’établissement →</a></p>
                             <p class="lo-location"><x-ui.icone nom="pin" classe="ic" /> {{ $r->commune }}@if($r->quartier) · {{ $r->quartier }}@endif</p>
                             <p class="lo-meta">{{ $u->capacite }} voyageurs · {{ ucfirst($u->type) }}@if(isset($listeCategories[$r->categorie])) · {{ $listeCategories[$r->categorie] }}@endif</p>
                             @if($r->aBadgeGestion())<span class="lo-tag">✓ Gérant vérifié</span>@endif
