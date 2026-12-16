@@ -32,11 +32,15 @@ class Recherche extends Component
     public int $personnes = 2;
 
     /** Types de logement acceptés. */
-    public const TYPES = ['studio' => 'Studio', 'appartement' => 'Appartement', 'chambre' => 'Chambre'];
+    public const TYPES = ['studio' => 'Studio', 'appartement' => 'Appartement', 'chambre' => 'Chambre', 'villa' => 'Villa entière'];
 
     /** @var list<string> */
     #[Url]
     public array $types = [];
+
+    /** @var list<string> */
+    #[Url]
+    public array $categories = [];
 
     #[Url]
     public string $budget = '';
@@ -119,6 +123,16 @@ class Recherche extends Component
         $this->commune = $commune;
     }
 
+    public function basculerCategorie(string $categorie): void
+    {
+        if (! array_key_exists($categorie, Residence::CATEGORIES)) {
+            return;
+        }
+        $this->categories = in_array($categorie, $this->categories, true)
+            ? array_values(array_diff($this->categories, [$categorie]))
+            : [...$this->categories, $categorie];
+    }
+
     public function basculerType(string $type): void
     {
         if (! array_key_exists($type, self::TYPES)) {
@@ -166,7 +180,7 @@ class Recherche extends Component
 
     public function reinitialiser(): void
     {
-        $this->reset('commune', 'budget', 'equipements', 'types', 'personnes', 'tri');
+        $this->reset('commune', 'budget', 'equipements', 'types', 'categories', 'personnes', 'tri');
         $this->chercher();
     }
 
@@ -179,6 +193,7 @@ class Recherche extends Component
 
     public function render(Disponibilites $disponibilites)
     {
+        $categories = array_values(array_filter($this->categories, fn ($c) => is_string($c) && array_key_exists($c, Residence::CATEGORIES)));
         $resultats = null;
         $nuits = null;
 
@@ -195,11 +210,12 @@ class Recherche extends Component
                     $budget === '' ? null : (int) $budget,
                     array_map('intval', $this->equipements),
                     types: $this->types,
+                    categories: $categories,
                 );
             }
         }
 
-        $resultats ??= $disponibilites->catalogue($this->commune ?: null, max(1, $this->personnes), array_map('intval', $this->equipements), types: $this->types);
+        $resultats ??= $disponibilites->catalogue($this->commune ?: null, max(1, $this->personnes), array_map('intval', $this->equipements), types: $this->types, categories: $categories);
 
         if ($this->tri === 'prix_desc') {
             $resultats = $resultats->where('sponsorise', true)->concat($resultats->where('sponsorise', false)->sortByDesc($nuits === null ? 'prix_reference' : 'total'))->values();
@@ -215,6 +231,8 @@ class Recherche extends Component
             'communesChiffrees' => $disponibilites->logementsParCommune(),
             'listeEquipements' => $listeEquipements,
             'listeTypes' => self::TYPES,
+            'listeCategories' => Residence::CATEGORIES,
+            'categoriesActives' => $categories,
             'resultats' => $resultats,
             'nuitsRecherche' => $nuits,
             'nuitsChoisies' => $nuitsChoisies,
