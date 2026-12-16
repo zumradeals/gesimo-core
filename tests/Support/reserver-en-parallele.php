@@ -22,7 +22,8 @@ $app->make(Kernel::class)->bootstrap();
 
 [, $uniteId, $clientId, $arrivee, $depart, $heure] = $argv;
 
-$unite = Unite::findOrFail((int) $uniteId);
+$ids = array_map('intval', explode(',', $uniteId));
+$unite = Unite::findOrFail($ids[0]);
 $client = Utilisateur::findOrFail((int) $clientId);
 
 // Tous les processus attendent la même seconde, puis foncent en même temps.
@@ -31,7 +32,11 @@ while (microtime(true) < (float) $heure) {
 }
 
 try {
-    app(ReservationService::class)->garderDates($client, $unite, CarbonImmutable::parse($arrivee), CarbonImmutable::parse($depart), 1);
+    if (count($ids) > 1) {
+        app(ReservationService::class)->garderDatesGroupe($client, $ids, CarbonImmutable::parse($arrivee), CarbonImmutable::parse($depart), 2);
+    } else {
+        app(ReservationService::class)->garderDates($client, $unite, CarbonImmutable::parse($arrivee), CarbonImmutable::parse($depart), 1);
+    }
     echo 'OK';
 } catch (ReservationImpossible $e) {
     echo 'REFUSE:'.$e->getMessage();

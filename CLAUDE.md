@@ -10,6 +10,8 @@ les rapports et les décisions importantes. On ne remplace jamais sa décision.
 
 Maquette AV01 validée par le porteur : bleu institutionnel, sable doré, ivoire, expérience mobile chaleureuse. Elle remplace la charte orange comme référence cible ; les écrans actuels restent en place jusqu’aux lots AV03–AV05. Référence métier et limites AV02 : `docs/contrats/avelis-av02.md`. GESIMO reste le nom technique. Le rattachement institutionnel n’implique ni fusion de bases ni partage d’authentification. Le chantier reste privé, sans GO PUBLIC.
 
+Le moteur AV02-B est décrit dans `docs/contrats/avelis-av02-b.md` : dossier multi-unités atomique, même établissement, prix et première nuit figés, paiement unique. Aucune route publique de création groupée avant AV03. La recette et les limites sont documentées dans la PR correspondante.
+
 ## Pile technique (imposée)
 PHP 8.3+, Laravel, Livewire, Alpine.js, Tailwind CSS, PostgreSQL. Outils natifs de Laravel : scheduler (expiration des
 réservations), files d'attente (e-mails, webhooks), policies (droits), migrations, tests (Pest).

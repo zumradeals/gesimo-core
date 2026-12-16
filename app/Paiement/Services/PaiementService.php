@@ -92,11 +92,12 @@ class PaiementService
 
         $tentative = Paiement::where('reservation_id', $reservation->id)->count() + 1;
         $unite = $reservation->unite;
+        $libelle = $reservation->libelleUnites();
         $retour = route('paiement.retour', $reservation);
 
         $cree = $this->fournisseur->creerPaiement(new DemandePaiement(
             montant: $reservation->acompte,
-            description: "Réservation {$reservation->id} : {$unite->nom} ({$unite->residence->nom}) du {$reservation->date_arrivee->format('d/m/Y')} au {$reservation->date_depart->format('d/m/Y')}",
+            description: "Réservation {$reservation->id} : {$libelle} ({$unite->residence->nom}) du {$reservation->date_arrivee->format('d/m/Y')} au {$reservation->date_depart->format('d/m/Y')}",
             referenceExterne: "gesimo-resa-{$reservation->id}-{$tentative}",
             nomClient: $client->nom,
             emailClient: $client->email,
