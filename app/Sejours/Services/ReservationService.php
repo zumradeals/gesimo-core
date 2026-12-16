@@ -97,6 +97,91 @@ class ReservationService
         return $reservation;
     }
 
+    /**
+     * Un dossier et un paiement pour des unités physiques distinctes d'un même établissement.
+     * @param list<int> $uniteIds
+     */
+    public function garderDatesGroupe(Utilisateur $client, array $uniteIds, CarbonInterface $arrivee, CarbonInterface $depart, int $personnes, ?array $voyageur = null): Reservation
+    {
+        Gate::forUser($client)->authorize('create', Reservation::class);
+        $this->verifierDates($arrivee, $depart);
+        $this->verifierDuree($arrivee, $depart);
+        if (count($uniteIds) < 2 || count($uniteIds) > 50
+            || count(array_filter($uniteIds, fn ($id) => is_int($id) && $id > 0)) !== count($uniteIds)
+            || count(array_unique($uniteIds)) !== count($uniteIds)) {
+            throw new ReservationImpossible('Choisissez de 2 à 50 unités distinctes.');
+        }
+        sort($uniteIds, SORT_NUMERIC);
+        $infos = $voyageur === null ? [] : $this->informationsVoyageur($voyageur);
+
+        try {
+            return DB::transaction(function () use ($client, $uniteIds, $arrivee, $depart, $personnes, $infos) {
+                // Ordre stable des verrous. La contrainte d'exclusion protège aussi contre les réservations simples et blocages.
+                $unites = Unite::whereIn('id', $uniteIds)->orderBy('id')->lockForUpdate()->get();
+                if ($unites->count() !== count($uniteIds)) {
+                    throw new ReservationImpossible('Un hébergement sélectionné n’existe plus.');
+                }
+                $unites->load(['residence', 'tarifs']);
+                $principale = $unites->first();
+                if ($unites->contains(fn (Unite $u) => ! $u->active || $u->residence_id !== $principale->residence_id)
+                    || ! $principale->residence->estPubliee()) {
+                    throw new ReservationImpossible('Toutes les unités doivent être disponibles dans le même établissement publié.');
+                }
+                if ($personnes < 1 || $personnes > $unites->sum('capacite')) {
+                    throw new ReservationImpossible('La capacité des unités choisies est insuffisante.');
+                }
+
+                // Un deuxième envoi identique reprend le dossier, jamais un dossier simple ni un autre lot.
+                $candidats = Reservation::where('client_id', $client->id)->where('unite_id', $principale->id)
+                    ->whereNotNull('details_unites')->where('nombre_personnes', $personnes)
+                    ->whereDate('date_arrivee', $arrivee->toDateString())->whereDate('date_depart', $depart->toDateString())
+                    ->where('statut', StatutReservation::EnAttente->value)->where('expire_le', '>', now())
+                    ->lockForUpdate()->get();
+                $existant = $candidats->first(fn (Reservation $r) => array_column($r->details_unites, 'unite_id') === $uniteIds);
+                if ($existant !== null) {
+                    return $this->completerInformations($existant, $infos);
+                }
+
+                $lignes = $unites->map(function (Unite $unite) use ($arrivee, $depart) {
+                    $detail = $this->tarifs->detail($unite, $arrivee, $depart);
+                    if ($detail === null || $detail === []) {
+                        throw new ReservationImpossible('Un logement sélectionné n’a pas de tarif.');
+                    }
+
+                    return ['unite_id' => (int) $unite->id, 'nom' => $unite->nom,
+                        'montant_total' => array_sum(array_column($detail, 'prix')), 'premiere_nuit' => $detail[0]['prix']];
+                })->all();
+                $total = array_sum(array_column($lignes, 'montant_total'));
+                [$acompte, $solde] = $this->repartition($principale, $total);
+
+                return Reservation::create($infos + [
+                    'unite_id' => $principale->id,
+                    'details_unites' => $lignes,
+                    'client_id' => $client->id,
+                    'date_arrivee' => $arrivee->toDateString(),
+                    'date_depart' => $depart->toDateString(),
+                    'nombre_personnes' => $personnes,
+                    'montant_total' => $total,
+                    'acompte' => $acompte,
+                    'solde' => $solde,
+                    'statut' => StatutReservation::EnAttente,
+                    'origine' => 'plateforme',
+                    'expire_le' => now()->addMinutes(self::dureeGardeMinutes()),
+                    'cree_par' => $client->id,
+                    'commission_pourcentage' => ReglagesPaiement::commissionPourcentage(),
+                    'annulation_delai_heures' => ReglagesPaiement::delaiAnnulationGratuiteHeures(),
+                    'annulation_heure_arrivee' => ReglagesPaiement::heureArrivee(),
+                    'heure_depart' => ReglesSejour::heureDepart(),
+                ]);
+            }, 5);
+        } catch (QueryException $e) {
+            if (in_array((string) $e->getCode(), [self::CHEVAUCHEMENT, self::INTERBLOCAGE], true)) {
+                throw ReservationImpossible::datesIndisponibles('Une des unités n’est plus libre. Aucune unité du groupe n’a été réservée.');
+            }
+            throw $e;
+        }
+    }
+
     /** Un second envoi du formulaire met à jour les informations de la même réservation (jamais les montants). */
     private function completerInformations(Reservation $reservation, array $infos): Reservation
     {
@@ -146,7 +231,7 @@ class ReservationService
 
     private function reservationIdentiqueEnAttente(Utilisateur $client, Unite $unite, CarbonInterface $arrivee, CarbonInterface $depart): ?Reservation
     {
-        return Reservation::where('client_id', $client->id)->where('unite_id', $unite->id)
+        return Reservation::where('client_id', $client->id)->where('unite_id', $unite->id)->whereNull('details_unites')
             ->whereDate('date_arrivee', $arrivee->toDateString())->whereDate('date_depart', $depart->toDateString())
             ->where('statut', StatutReservation::EnAttente->value)->where('expire_le', '>', now())->latest('id')->first();
     }
