@@ -2,7 +2,7 @@
     $fr = fn (int $m) => \App\Noyau\Services\Format::fcfa($m);
     $r = $u->residence;
     $duree = $dureeMinutes % 60 === 0 ? ($dureeMinutes / 60).' heure'.($dureeMinutes > 60 ? 's' : '') : $dureeMinutes.' minutes';
-    $lienFiche = route('logement', ['unite' => $u->id, 'arrivee' => $arrivee, 'depart' => $depart, 'personnes' => $personnes]);
+    $lienFiche = $unites === [] ? route('logement', ['unite' => $u->id, 'arrivee' => $arrivee, 'depart' => $depart, 'personnes' => $personnes]) : route('etablissement', ['residence' => $r->id, 'arrivee' => $arrivee, 'depart' => $depart, 'personnes' => $personnes]);
     $pret = $valide && ! $horsLimites && $total !== null && $libre;
 @endphp
 <div class="rv-page">
@@ -18,6 +18,8 @@
             @else Le séjour minimum est de {{ $nuitsMin }} nuit{{ $nuitsMin > 1 ? 's' : '' }}. @endif
             <a class="font-bold underline" href="{{ $lienFiche }}">Modifier mon séjour</a>
         </x-ui.alerte>
+    @elseif(! $selectionValide)
+        <x-ui.alerte type="erreur">La sélection d’hébergements n’est pas valide ou sa capacité est insuffisante. <a href="{{ $lienFiche }}">Modifier mon séjour</a></x-ui.alerte>
     @elseif($total === null)
         <x-ui.alerte type="attention">Ce logement n'a pas encore de prix.</x-ui.alerte>
     @elseif(! $libre)
@@ -91,7 +93,7 @@
             <aside class="rv-resume">
                 <section class="rv-carte">
                     <div class="rv-mini"><div class="rv-mini-photo"><x-ui.photo :photo="$u->photos->first() ?? $r->photos->first()" classe="h-20" :alt="'Photo de '.$u->nom" /></div>
-                        <div><b>{{ $u->nom }}</b><span class="petit">{{ $r->nom }}, {{ $r->commune }}</span></div></div>
+                        <div><b>{{ $choisies->pluck('nom')->join(' · ') }}</b><span class="petit">{{ $r->nom }}, {{ $r->commune }}</span></div></div>
                     <div class="ligne"><span>Arrivée</span><b>{{ \Carbon\CarbonImmutable::parse($arrivee)->translatedFormat('D j M Y') }}</b></div>
                     <div class="ligne"><span>Départ</span><b>{{ \Carbon\CarbonImmutable::parse($depart)->translatedFormat('D j M Y') }} <small class="petit">avant {{ $heureDepart }}</small></b></div>
                     <div class="ligne"><span>Durée</span><b>{{ $nuits }} nuit{{ $nuits > 1 ? 's' : '' }} · {{ $personnes }} personne{{ $personnes > 1 ? 's' : '' }}</b></div>
