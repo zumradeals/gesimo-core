@@ -123,7 +123,7 @@ class CalendrierGerant extends Component
         $debutMois = $this->premierJour();
         $finMois = $debutMois->endOfMonth()->startOfDay();
 
-        $reservations = Reservation::where('unite_id', $unite->id)
+        $reservations = Reservation::pourUnite($unite->id)
             ->whereIn('statut', array_map(fn ($s) => $s->value, array_filter(StatutReservation::cases(), fn ($s) => $s->occupeLeCalendrier())))
             ->where('date_arrivee', '<=', $finMois->toDateString())->where('date_depart', '>', $debutMois->toDateString())
             ->with('client')->orderBy('date_arrivee')->get();
