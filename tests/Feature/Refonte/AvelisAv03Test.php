@@ -66,3 +66,19 @@ it('recalcule les prix des chambres au récapitulatif et rejette une sélection 
         ->test(Recapitulatif::class, ['unite' => $a])->assertSee('La sélection d’hébergements n’est pas valide');
     expect(Reservation::count())->toBe(0);
 });
+
+it('crée un seul dossier multi-unités depuis le formulaire voyageur', function () {
+    [$a, $b] = hebergementAv03();
+    $client = creerUtilisateur(Role::Client);
+    $date = prochainVendredi();
+    Livewire::actingAs($client)->withQueryParams([
+        'arrivee' => $date->toDateString(), 'depart' => $date->addDays(2)->toDateString(),
+        'personnes' => 4, 'unites' => [$a->id, $b->id],
+    ])->test(Recapitulatif::class, ['unite' => $a])
+        ->set('nom', 'Voyageur AV03')->set('telephone', '0701020304')
+        ->set('motif', 'vacances')->set('accord', true)->call('garder')->assertHasNoErrors();
+    $reservation = Reservation::sole();
+    expect($reservation->montant_total)->toBe(80000)
+        ->and(array_column($reservation->details_unites, 'unite_id'))->toBe([$a->id, $b->id]);
+    expect(\Illuminate\Support\Facades\DB::table('occupation_unite')->where('reservation_id', $reservation->id)->count())->toBe(2);
+});
