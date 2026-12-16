@@ -61,7 +61,7 @@ class Messagerie
         $reservation->loadMissing('unite.residence');
 
         return [
-            'logement' => $reservation->unite->nom,
+            'logement' => $reservation->libelleUnites(),
             'residence' => $reservation->unite->residence->nom,
             'dates' => $reservation->date_arrivee->translatedFormat('j M Y').' → '.$reservation->date_depart->translatedFormat('j M Y'),
             'montant' => Format::fcfa($montant ?? $reservation->montant_total),
