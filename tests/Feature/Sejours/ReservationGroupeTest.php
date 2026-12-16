@@ -25,6 +25,9 @@ it('calcule un dossier de deux unités, verrouille chaque unité et reprend le d
     $date = prochainVendredi();
     $fin = $date->addDays(2);
     $service = app(ReservationService::class);
+    $inventaire = app(Disponibilites::class)->inventaireEtablissement($a->residence, $date, $fin);
+    expect($inventaire->get('chambre'))->toHaveCount(2)
+        ->and($inventaire->get('chambre')->pluck('total')->all())->toBe([36000, 44000]);
     $r = $service->garderDatesGroupe($client, [$b->id, $a->id], $date, $fin, 4);
 
     expect($r->montant_total)->toBe(80000)
@@ -129,4 +132,21 @@ it('rembourse le paiement tardif du groupe si une seule unité a été reprise',
         ->and(DB::table('occupation_unite')->where('reservation_id', $r->id)->count())->toBe(0)
         ->and(DB::table('occupation_unite')->where('reservation_id', $autre->id)->count())->toBe(1)
         ->and(app(Disponibilites::class)->estLibre($a, $date, $fin))->toBeTrue();
+});
+
+it('refuse en base un groupe forgé avec un total incohérent ou une unité répétée', function () {
+    [$a, $b] = unitesGroupeAv02();
+    $date = prochainVendredi();
+    $lignes = [
+        ['unite_id' => $a->id, 'nom' => $a->nom, 'montant_total' => 18000, 'premiere_nuit' => 18000],
+        ['unite_id' => $b->id, 'nom' => $b->nom, 'montant_total' => 22000, 'premiere_nuit' => 22000],
+    ];
+    $options = ['statut' => 'en_attente', 'nombre_personnes' => 2];
+
+    expect(codeRefusBase(fn () => insererReservationSql($a, $date->toDateString(), $date->addDay()->toDateString(),
+        $options + ['details_unites' => json_encode($lignes)])))->toBe('23514');
+    expect(codeRefusBase(fn () => insererReservationSql($a, $date->toDateString(), $date->addDay()->toDateString(),
+        $options + ['montant_total' => 36000, 'solde' => 27000, 'details_unites' => json_encode([$lignes[0], $lignes[0]])])))->toBe('23514')
+        ->and(Reservation::count())->toBe(0)
+        ->and(DB::table('occupation_unite')->count())->toBe(0);
 });
