@@ -25,7 +25,7 @@
     <div class="lo-cont lo-tete">
         <nav class="lo-fil" aria-label="Fil d’Ariane"><a href="{{ route('accueil') }}">Accueil</a> / <span>Logements</span></nav>
         <h1>Trouvez votre logement</h1>
-        <p>Résidences meublées en Côte d'Ivoire, avec le prix total affiché avant de payer.</p>
+        <p>Hôtels, villas et hébergements en Côte d'Ivoire, avec le prix total affiché avant de payer.</p>
     </div>
     <div class="lo-cont lo-search-wrap">
         <form wire:submit="chercher" class="lo-search" aria-label="Rechercher un logement" novalidate>
@@ -100,7 +100,7 @@
                     @endphp
                     <article class="lo-card" wire:key="logement-{{ $u->id }}" data-logement="{{ $u->id }}">
                         <div class="lo-photo"><a href="{{ $lien }}" tabindex="-1" aria-hidden="true"><x-ui.photo :photo="$u->photos->first() ?? $r->photos->first()" classe="h-full" :plat="true" :alt="'Photo de '.$u->nom" sizes="(max-width: 520px) 92vw, (max-width: 1150px) 40vw, 24vw" /></a>@if($ligne['sponsorise'])<span class="lo-sponsored">Sponsorisé</span>@endif</div>
-                        <div class="lo-card-body"><h3><a href="{{ $lien }}">{{ $u->nom }}</a></h3>
+                        <div class="lo-card-body"><h3><a href="{{ $lien }}">{{ $u->nom }}</a></h3><p class="av3-establishment">{{ $r->nom }}</p>
                             <p class="lo-location"><x-ui.icone nom="pin" classe="ic" /> {{ $r->commune }}@if($r->quartier) · {{ $r->quartier }}@endif</p>
                             <p class="lo-meta">{{ $u->capacite }} voyageurs · {{ ucfirst($u->type) }}@if(isset($listeCategories[$r->categorie])) · {{ $listeCategories[$r->categorie] }}@endif</p>
                             @if($r->aBadgeGestion())<span class="lo-tag">✓ Gérant vérifié</span>@endif
