@@ -70,6 +70,8 @@ it('filtre par type de logement, en ignorant un type inconnu', function () {
 
     Livewire::test(Recherche::class)->assertSee('Type de logement')->assertSee('Un studio')->assertSee('Un appartement')
         ->call('basculerType', 'studio')->assertSee('Un studio')->assertDontSee('Un appartement')->assertDontSee('Une chambre')
+        ->call('basculerType', 'piratage')->assertSet('types', ['studio'])
+        ->call('basculerType', 'villa')->assertSet('types', ['studio', 'villa'])
         ->call('basculerType', 'villa')->assertSet('types', ['studio'])
         ->call('basculerType', 'studio')->assertSet('types', [])->assertSee('Un appartement');
     Livewire::withQueryParams(['types' => ['chambre', 'piratage']])->test(Recherche::class)->assertSet('types', ['chambre'])->assertSee('Une chambre')->assertDontSee('Un studio');
