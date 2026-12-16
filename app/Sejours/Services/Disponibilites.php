@@ -122,6 +122,25 @@ class Disponibilites
             ->sortKeys();
     }
 
+    /**
+     * Inventaire physique libre d'un établissement, groupé par type, sans présumer de tarifs identiques.
+     * @return Collection<string, Collection<int, array{unite: Unite, total: int}>>
+     */
+    public function inventaireEtablissement(Residence $residence, CarbonInterface $arrivee, CarbonInterface $depart): Collection
+    {
+        if ($depart->copy()->startOfDay()->lte($arrivee->copy()->startOfDay())
+            || $arrivee->copy()->startOfDay()->lt(now()->startOfDay())) {
+            return collect();
+        }
+        return Unite::query()->where('residence_id', $residence->id)->where('active', true)
+            ->whereHas('residence', fn ($q) => $q->publiee())
+            ->whereNotExists(fn (Builder $q) => $this->occupation($q, $arrivee, $depart))
+            ->with(['tarifs', 'photos', 'equipements'])->orderBy('id')->get()
+            ->map(fn (Unite $u) => ['unite' => $u, 'total' => $this->tarifs->total($u, $arrivee, $depart)])
+            ->filter(fn (array $ligne) => $ligne['total'] !== null)
+            ->groupBy(fn (array $ligne) => $ligne['unite']->type);
+    }
+
     public function estLibre(Unite $unite, CarbonInterface $arrivee, CarbonInterface $depart): bool
     {
         return ! Unite::query()->whereKey($unite->getKey())
