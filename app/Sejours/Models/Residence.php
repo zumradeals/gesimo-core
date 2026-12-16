@@ -10,10 +10,19 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Residence extends Model
 {
+    public const CATEGORIES = [
+        'hotel' => 'Hôtel',
+        'villa' => 'Villa',
+        'auberge' => 'Auberge',
+        'maison_hotes' => 'Maison d’hôtes',
+        'residence_touristique' => 'Résidence touristique',
+        'appartement_meuble' => 'Appartement meublé',
+    ];
+
     protected $table = 'residence';
 
     protected $fillable = [
-        'gerant_id', 'nom', 'commune', 'quartier', 'adresse', 'reperes', 'latitude', 'longitude', 'reglement',
+        'gerant_id', 'nom', 'categorie', 'commune', 'quartier', 'adresse', 'reperes', 'latitude', 'longitude', 'reglement',
         'statut_verification', 'mode_paiement', 'pourcentage_acompte', 'politique_annulation',
         'soumise_le', 'badge_verifie', 'motif_refus', 'verifiee_par', 'verifiee_le', 'gestion_verifiee_le', 'gestion_verifiee_par',
     ];

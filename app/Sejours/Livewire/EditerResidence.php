@@ -12,6 +12,7 @@ use App\Sejours\Services\Photos;
 use App\Sejours\Services\PiecesVerification;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use Livewire\Attributes\Title;
@@ -30,6 +31,8 @@ class EditerResidence extends Component
 
     // Résidence
     public string $nom = '';
+
+    public string $categorie = '';
 
     public string $commune = '';
 
@@ -90,6 +93,7 @@ class EditerResidence extends Component
             $this->residenceId = $residence->id;
             $this->etape = in_array((int) session('etape', 1), [1, 2], true) ? (int) session('etape', 1) : 1;
             $this->nom = $residence->nom;
+            $this->categorie = (string) $residence->categorie;
             $this->commune = $residence->commune;
             $this->quartier = (string) $residence->quartier;
             $this->adresse = (string) $residence->adresse;
@@ -150,6 +154,7 @@ class EditerResidence extends Component
 
         $donnees = $this->validate([
             'nom' => 'required|string|max:150',
+            'categorie' => ['nullable', Rule::in(array_keys(Residence::CATEGORIES))],
             'commune' => 'required|string|max:100',
             'quartier' => 'nullable|string|max:100',
             'adresse' => 'nullable|string|max:255',
@@ -179,6 +184,7 @@ class EditerResidence extends Component
 
         $champs = [
             'nom' => trim($donnees['nom']),
+            'categorie' => $donnees['categorie'] ?: null,
             'commune' => trim($donnees['commune']),
             'quartier' => $donnees['quartier'] !== '' ? trim($donnees['quartier']) : null,
             'adresse' => trim((string) $donnees['adresse']) !== '' ? trim($donnees['adresse']) : null,
@@ -260,7 +266,7 @@ class EditerResidence extends Component
 
         $this->validate([
             'uNom' => 'required|string|max:150',
-            'uType' => 'required|in:chambre,studio,appartement',
+            'uType' => 'required|in:chambre,studio,appartement,villa',
             'uCapacite' => 'required|integer|min:1|max:50',
             'uPrix' => 'required|integer|min:1',
             'uPrixWeekEnd' => 'nullable|integer|min:1',
@@ -441,7 +447,7 @@ class EditerResidence extends Component
         if ($residence->statut_verification !== 'verifiee') {
             return false;
         }
-        foreach (['nom', 'commune', 'quartier'] as $champ) {
+        foreach (['nom', 'commune', 'quartier', 'categorie'] as $champ) {
             if ((string) $residence->{$champ} !== (string) $nouveaux[$champ]) {
                 return true;
             }

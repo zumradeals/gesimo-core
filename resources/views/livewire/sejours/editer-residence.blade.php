@@ -23,6 +23,7 @@
         <form wire:submit="enregistrerResidence" class="carte-p">
             <h2>1. Ma résidence</h2>
             <div class="champ"><label class="etiquette" for="nom">Nom</label><input id="nom" wire:model="nom" required class="saisie">@error('nom')<p class="erreur-champ">{{ $message }}</p>@enderror</div>
+            <div class="champ"><label class="etiquette" for="categorie">Catégorie de l’établissement</label><select id="categorie" wire:model="categorie" class="saisie"><option value="">Non classé</option>@foreach(\App\Sejours\Models\Residence::CATEGORIES as $code => $libelle)<option value="{{ $code }}">{{ $libelle }}</option>@endforeach</select>@error('categorie')<p class="erreur-champ">{{ $message }}</p>@enderror<p class="aide">Une modification de catégorie d’un établissement vérifié nécessite une nouvelle validation.</p></div>
             <div class="grid grid-cols-2 gap-3">
                 <div class="champ"><label class="etiquette" for="commune">Commune</label><input id="commune" wire:model="commune" required class="saisie" placeholder="Ex. Cocody">@error('commune')<p class="erreur-champ">{{ $message }}</p>@enderror</div>
                 <div class="champ"><label class="etiquette" for="quartier">Quartier</label><input id="quartier" wire:model="quartier" class="saisie" placeholder="Ex. Riviera">@error('quartier')<p class="erreur-champ">{{ $message }}</p>@enderror</div>
@@ -87,7 +88,7 @@
                 <h3 class="text-lg font-extrabold">{{ $uniteId ? 'Modifier le logement' : 'Un logement' }}</h3>
                 <div class="champ"><label class="etiquette" for="uNom">Nom</label><input id="uNom" wire:model="uNom" required class="saisie" placeholder="Ex. Chambre climatisée 1">@error('uNom')<p class="erreur-champ">{{ $message }}</p>@enderror</div>
                 <div class="grid grid-cols-2 gap-3">
-                    <div class="champ"><label class="etiquette" for="uType">Type</label><select id="uType" wire:model="uType" class="saisie"><option value="chambre">Chambre</option><option value="studio">Studio</option><option value="appartement">Appartement</option></select></div>
+                    <div class="champ"><label class="etiquette" for="uType">Type</label><select id="uType" wire:model="uType" class="saisie"><option value="chambre">Chambre</option><option value="studio">Studio</option><option value="appartement">Appartement</option><option value="villa">Villa entière</option></select><p class="aide">Chaque unité doit être un espace physique indépendant. Ne créez pas ses chambres séparément si la villa entière est réservable.</p>@error('uType')<p class="erreur-champ">{{ $message }}</p>@enderror</div>
                     <div class="champ"><label class="etiquette" for="uCapacite">Personnes</label><input id="uCapacite" inputmode="numeric" wire:model="uCapacite" required class="saisie">@error('uCapacite')<p class="erreur-champ">{{ $message }}</p>@enderror</div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">

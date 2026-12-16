@@ -12,6 +12,9 @@
             $puces[] = ['libelle' => $listeTypes[$t], 'action' => "basculerType('{$t}')"];
         }
     }
+    foreach ($categoriesActives as $c) {
+        $puces[] = ['libelle' => $listeCategories[$c], 'action' => "basculerCategorie('{$c}')"];
+    }
     if ($nuitsRecherche !== null && $budget !== '') {
         $puces[] = ['libelle' => 'Budget max '.$fr((int) preg_replace('/\D+/', '', $budget)), 'action' => 'retirerBudget'];
     }
@@ -61,6 +64,8 @@
                 </fieldset>
                 <fieldset class="lo-group"><legend>Type de logement</legend>
                     @foreach($listeTypes as $code => $libelle)<label class="lo-check" wire:key="type-{{ $code }}"><input type="checkbox" wire:model.live="types" value="{{ $code }}">{{ $libelle }}</label>@endforeach
+                    <p class="font-bold mt-3">Catégorie de l’établissement</p>
+                    @foreach($listeCategories as $code => $libelle)<label class="lo-check" wire:key="categorie-{{ $code }}"><input type="checkbox" wire:model.live="categories" value="{{ $code }}">{{ $libelle }}</label>@endforeach
                 </fieldset>
                 <div style="padding-top:18px"><button class="lo-reset" type="button" wire:click="reinitialiser">Réinitialiser les filtres ↺</button></div>
                 <button class="lo-btn lo-apply" type="button" @click="fermer()">Afficher {{ $pluriel($n, 'logement') }}</button>
@@ -84,10 +89,10 @@
                 </div>
             @endif
             <div class="lo-note"><x-ui.icone nom="calendrier" classe="ic" /><span>{{ $nuitsRecherche === null ? 'Indiquez vos dates pour connaître les disponibilités et le prix total du séjour. Les tarifs par nuit sont donnés à titre de référence.' : 'Ces logements sont libres à vos dates. Les prix affichés correspondent au montant total du séjour.' }}</span></div>
-            <div class="lo-grid lo-squelette" wire:loading.grid wire:target="chercher,choisirCommune,reinitialiser,tri,basculerType,basculerEquipement,retirerBudget" aria-hidden="true">
+            <div class="lo-grid lo-squelette" wire:loading.grid wire:target="chercher,choisirCommune,reinitialiser,tri,basculerType,basculerCategorie,basculerEquipement,retirerBudget" aria-hidden="true">
                 @for($k = 0; $k < 4; $k++)<article class="lo-card lo-sq"><div class="lo-photo"></div><div class="lo-card-body"><i></i><i></i><i></i></div></article>@endfor
             </div>
-            <div class="lo-grid" wire:loading.remove wire:target="chercher,choisirCommune,reinitialiser,tri,basculerType,basculerEquipement,retirerBudget">
+            <div class="lo-grid" wire:loading.remove wire:target="chercher,choisirCommune,reinitialiser,tri,basculerType,basculerCategorie,basculerEquipement,retirerBudget">
                 @forelse($resultats as $ligne)
                     @php
                         $u = $ligne['unite']; $r = $u->residence;
@@ -97,7 +102,7 @@
                         <div class="lo-photo"><a href="{{ $lien }}" tabindex="-1" aria-hidden="true"><x-ui.photo :photo="$u->photos->first() ?? $r->photos->first()" classe="h-full" :plat="true" :alt="'Photo de '.$u->nom" sizes="(max-width: 520px) 92vw, (max-width: 1150px) 40vw, 24vw" /></a>@if($ligne['sponsorise'])<span class="lo-sponsored">Sponsorisé</span>@endif</div>
                         <div class="lo-card-body"><h3><a href="{{ $lien }}">{{ $u->nom }}</a></h3>
                             <p class="lo-location"><x-ui.icone nom="pin" classe="ic" /> {{ $r->commune }}@if($r->quartier) · {{ $r->quartier }}@endif</p>
-                            <p class="lo-meta">{{ $u->capacite }} voyageurs · {{ ucfirst($u->type) }}</p>
+                            <p class="lo-meta">{{ $u->capacite }} voyageurs · {{ ucfirst($u->type) }}@if(isset($listeCategories[$r->categorie])) · {{ $listeCategories[$r->categorie] }}@endif</p>
                             @if($r->aBadgeGestion())<span class="lo-tag">✓ Gérant vérifié</span>@endif
                             <div class="lo-price"><small>{{ $nuitsRecherche === null ? 'Tarif de référence' : 'Montant du séjour' }}</small><b>{{ $fr($nuitsRecherche === null ? $ligne['prix_reference'] : $ligne['total']) }}</b> <span>{{ $nuitsRecherche === null ? '/ nuit' : 'pour '.$nuitsRecherche.' nuit'.($nuitsRecherche > 1 ? 's' : '') }}</span>
                                 @if($nuitsRecherche !== null)<em>soit {{ $fr((int) round($ligne['total'] / $nuitsRecherche)) }} / nuit en moyenne</em>@endif</div>

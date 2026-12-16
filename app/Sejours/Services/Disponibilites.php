@@ -3,6 +3,7 @@
 namespace App\Sejours\Services;
 
 use App\Paiement\Services\MiseEnAvantService;
+use App\Sejours\Models\Residence;
 use App\Sejours\Models\Unite;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
@@ -28,12 +29,17 @@ class Disponibilites
         array $equipements = [],
         int $limite = 60,
         array $types = [],
+        array $categories = [],
     ): Collection {
+        $categories = $this->categoriesValides($categories);
         $unites = Unite::query()
             ->where('active', true)
             ->where('capacite', '>=', max(1, $personnes))
-            ->whereHas('residence', function ($q) use ($commune) {
+            ->whereHas('residence', function ($q) use ($commune, $categories) {
                 $q->publiee();
+                if ($categories !== []) {
+                    $q->whereIn('categorie', $categories);
+                }
                 if ($commune) {
                     $q->where('commune', $commune);
                 }
@@ -64,13 +70,17 @@ class Disponibilites
     }
 
     /** Catalogue sans dates : un tarif de référence, jamais une promesse de disponibilité. */
-    public function catalogue(?string $commune = null, int $personnes = 1, array $equipements = [], int $limite = 60, array $types = []): Collection
+    public function catalogue(?string $commune = null, int $personnes = 1, array $equipements = [], int $limite = 60, array $types = [], array $categories = []): Collection
     {
+        $categories = $this->categoriesValides($categories);
         $enAvant = MiseEnAvantService::residencesEnAvant();
         $resultats = Unite::query()
             ->where('active', true)->where('capacite', '>=', max(1, $personnes))
-            ->whereHas('residence', function ($q) use ($commune) {
+            ->whereHas('residence', function ($q) use ($commune, $categories) {
                 $q->publiee();
+                if ($categories !== []) {
+                    $q->whereIn('categorie', $categories);
+                }
                 if ($commune) {
                     $q->where('commune', $commune);
                 }
@@ -149,6 +159,12 @@ class Disponibilites
         }
 
         return $propositions;
+    }
+
+    /** @return list<string> */
+    private function categoriesValides(array $categories): array
+    {
+        return array_values(array_filter($categories, fn ($categorie) => is_string($categorie) && array_key_exists($categorie, Residence::CATEGORIES)));
     }
 
     private function occupation(Builder $q, CarbonInterface $arrivee, CarbonInterface $depart): Builder

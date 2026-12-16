@@ -1,11 +1,14 @@
 # Avelis Séjours — règles permanentes
 
-Avelis Séjours est une plateforme de réservation et de gestion de résidences meublées en Côte d'Ivoire.
-C'est un projet indépendant : ne le rattache à aucun autre projet ou organisation.
-Nom : le projet s'appelait « GESIMO Séjours » ; il s'appelle désormais **Avelis Séjours** (décision du porteur du 21 octobre 2026).
+**AVELIS**, marque du pôle Immobilier & Patrimoine de C.E.T SARL, est une plateforme de réservation de séjours en Côte d’Ivoire : hôtels, villas, auberges, maisons d’hôtes, résidences touristiques et appartements meublés. Le module de location résidentielle est exclu. La décision du porteur du 16 décembre 2026 remplace l’ancienne indépendance institutionnelle et le périmètre historique limité aux résidences meublées.
+Nom : le projet s'appelait « GESIMO Séjours » ; il porte désormais la marque publique **AVELIS** (décision du porteur du 16 décembre 2026).
 Les identifiants techniques internes gardent l'ancien nom (dépôt `gesimo-core`, dossier serveur `/var/www/gesimo`, base `gesimo`, service `gesimo-queue`, commandes `gesimo:*`, domaine actuel) pour ne pas casser le serveur ; ils ne sont jamais visibles du public.
 Le porteur du projet n'est pas technicien : on lui parle en français simple, sans jargon. Il valide les maquettes,
 les rapports et les décisions importantes. On ne remplace jamais sa décision.
+
+## Nouvelle vision AVELIS (16 décembre 2026)
+
+Maquette AV01 validée par le porteur : bleu institutionnel, sable doré, ivoire, expérience mobile chaleureuse. Elle remplace la charte orange comme référence cible ; les écrans actuels restent en place jusqu’aux lots AV03–AV05. Référence métier et limites AV02 : `docs/contrats/avelis-av02.md`. GESIMO reste le nom technique. Le rattachement institutionnel n’implique ni fusion de bases ni partage d’authentification. Le chantier reste privé, sans GO PUBLIC.
 
 ## Pile technique (imposée)
 PHP 8.3+, Laravel, Livewire, Alpine.js, Tailwind CSS, PostgreSQL. Outils natifs de Laravel : scheduler (expiration des
