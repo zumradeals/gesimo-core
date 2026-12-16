@@ -46,6 +46,7 @@ use App\Sejours\Livewire\DetailReservation;
 use App\Sejours\Livewire\DonnerAvis;
 use App\Sejours\Livewire\EditerResidence;
 use App\Sejours\Livewire\FicheLogement;
+use App\Sejours\Livewire\Etablissement;
 use App\Sejours\Livewire\GestionPersonnel;
 use App\Sejours\Livewire\MesReservations;
 use App\Sejours\Livewire\MesResidences;
@@ -62,6 +63,7 @@ use Illuminate\Support\Facades\Route;
 // --- Public --------------------------------------------------------------------------------
 Route::livewire('/', Accueil::class)->name('accueil');
 Route::livewire('/recherche', Recherche::class)->name('recherche');
+Route::livewire('/etablissement/{residence}', Etablissement::class)->whereNumber('residence')->name('etablissement');
 Route::livewire('/logement/{unite}', FicheLogement::class)->name('logement');
 Route::livewire('/hebergeurs/{slug}', ProfilPublicGerant::class)->where('slug', '[A-Za-z0-9]{24}')->name('hebergeur');
 
