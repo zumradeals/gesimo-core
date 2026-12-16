@@ -2,7 +2,7 @@
 <div class="site-utilitaire"><div class="cont"><span>Hébergements en Côte d’Ivoire</span><a href="{{ route('contact') }}">Besoin d’aide ? Contactez-nous <span aria-hidden="true">↗</span></a></div></div>
 <header class="site-h">
     <div class="cont h-in">
-        <a class="av3-brand" href="{{ route('accueil') }}" aria-label="AVELIS — Accueil"><strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
+        <a class="av3-brand" href="{{ route('accueil') }}" aria-label="AVELIS — Accueil">@if($logoAv = \App\Parametres\Services\Marque::logoUrl())<img class="av3-brand-logo" src="{{ $logoAv }}" width="34" height="34" alt="">@endif<strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
         <nav class="h-nav" aria-label="Menu principal">
             @foreach($menuSite as $m)
                 <a href="{{ route($m['route']).($m['ancre'] ?? '') }}" @if($estActif($m)) class="on" aria-current="page" @endif>{{ $m['libelle'] }}</a>
