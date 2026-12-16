@@ -20,7 +20,7 @@ function logementType(string $type, array $residence = [], int $prix = 15000, st
 it('présente un titre court au lieu du grand bandeau, avec la recherche arrivée + nuits', function () {
     creerLogement();
     $this->get(route('recherche'))->assertOk()
-        ->assertSee('Trouvez votre logement')->assertSee('Résidences meublées en Côte d\'Ivoire', false)
+        ->assertSee('Trouvez votre logement')->assertSee('Hôtels, villas et hébergements en Côte d\'Ivoire', false)
         ->assertSee('Nombre de nuits')->assertDontSee('lo-ambiance', false)->assertDontSee('Le bon logement')
         ->assertDontSee('id="depart"', false)->assertSee('id="arrivee"', false)->assertSee('novalidate', false);
 });
