@@ -16,6 +16,8 @@ use App\Sejours\Services\ReservationService;
 use App\Sejours\Services\TarifCalculateur;
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Collection;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -34,6 +36,9 @@ class Recapitulatif extends Component
 
     #[Url]
     public int $personnes = 1;
+
+    #[Url]
+    public array $unites = [];
 
     public string $nom = '';
 
@@ -86,13 +91,16 @@ class Recapitulatif extends Component
         ]);
 
         try {
-            $reservation = $service->garderDates(
-                auth()->user(),
-                $this->unite,
-                CarbonImmutable::parse($this->arrivee),
-                CarbonImmutable::parse($this->depart),
-                $this->personnes,
-                [
+            $a = $this->dateOuNull($this->arrivee);
+            $d = $this->dateOuNull($this->depart);
+            if ($a === null || $d === null) {
+                throw new ReservationImpossible('Choisissez des dates valides.');
+            }
+            $choisies = $this->unitesChoisies();
+            if ($this->unites !== [] && ($choisies->isEmpty() || $this->personnes < 1 || $choisies->sum('capacite') < $this->personnes)) {
+                throw new ReservationImpossible('Les hébergements sélectionnés ne sont plus valides ou leur capacité est insuffisante.');
+            }
+            $voyageur = [
                     'nom' => $this->nom,
                     'telephone' => $this->telephone,
                     'motif' => $this->motif,
@@ -100,8 +108,10 @@ class Recapitulatif extends Component
                     'heure_arrivee' => $this->heureArrivee,
                     'message' => $this->message,
                     'accord_le' => now(),
-                ],
-            );
+                ];
+            $reservation = $this->unites === []
+                ? $service->garderDates(auth()->user(), $this->unite, $a, $d, $this->personnes, $voyageur)
+                : $service->garderDatesGroupe(auth()->user(), $choisies->pluck('id')->map(fn ($id) => (int) $id)->all(), $a, $d, $this->personnes, $voyageur);
         } catch (ReservationImpossible $e) {
             $this->erreur = $e->getMessage();
 
@@ -126,9 +136,13 @@ class Recapitulatif extends Component
         $nuits = $valide ? (int) $a->diffInDays($d) : null;
         $horsLimites = $valide && ($nuits < ReglesSejour::nuitsMin() || $nuits > ReglesSejour::nuitsMax());
 
-        $detail = $valide && ! $horsLimites ? $tarifs->detail($unite, $a, $d) : null;
-        $total = $detail === null ? null : array_sum(array_column($detail, 'prix'));
-        $libre = $detail !== null && $disponibilites->estLibre($unite, $a, $d);
+        $choisies = $this->unitesChoisies();
+        $selectionValide = $choisies->isNotEmpty() && ($this->unites === [] || ($this->personnes >= 1 && $choisies->sum('capacite') >= $this->personnes));
+        $detail = $valide && ! $horsLimites && $selectionValide
+            ? $choisies->map(fn (Unite $u) => $tarifs->detail($u, $a, $d)) : null;
+        $total = $detail === null || $detail->contains(fn ($n) => $n === null || $n === []) ? null
+            : $detail->sum(fn ($n) => array_sum(array_column($n, 'prix')));
+        $libre = $total !== null && $choisies->every(fn (Unite $u) => $disponibilites->estLibre($u, $a, $d));
         [$acompte, $solde] = $total === null ? [null, null] : $service->repartition($unite, $total);
 
         $limiteAnnulation = null;
@@ -138,6 +152,8 @@ class Recapitulatif extends Component
 
         return view('livewire.sejours.recapitulatif', [
             'u' => $unite,
+            'choisies' => $choisies,
+            'selectionValide' => $selectionValide,
             'valide' => $valide,
             'horsLimites' => $horsLimites,
             'nuitsMin' => ReglesSejour::nuitsMin(),
@@ -147,7 +163,7 @@ class Recapitulatif extends Component
             'libre' => $libre,
             'acompte' => $acompte,
             'solde' => $solde,
-            'suggestions' => $detail !== null && ! $libre ? $disponibilites->prochainesDatesLibres($unite, $a, $nuits) : [],
+            'suggestions' => $this->unites === [] && $total !== null && ! $libre ? $disponibilites->prochainesDatesLibres($unite, $a, $nuits) : [],
             'limiteAnnulation' => $limiteAnnulation,
             'heureDepart' => ReglesSejour::heureLisible(ReglesSejour::heureDepart()),
             'pieceDejaFournie' => PiecesVoyageur::pieceValide(auth()->user()) !== null,
@@ -158,13 +174,38 @@ class Recapitulatif extends Component
         ]);
     }
 
+    private function unitesChoisies(): Collection
+    {
+        $ancre = $this->unite->fresh();
+        if ($ancre === null || ! $ancre->active || ! $ancre->residence->estPubliee()) {
+            return collect();
+        }
+        if ($this->unites === []) {
+            return collect([$ancre->load('tarifs')]);
+        }
+        if (Validator::make(['unites' => $this->unites], [
+            'unites' => 'array|min:2|max:50',
+            'unites.*' => 'required|integer|min:1|distinct',
+        ])->fails()) {
+            return collect();
+        }
+        $ids = array_map('intval', $this->unites);
+        if (count(array_unique($ids)) !== count($ids) || ! in_array((int) $ancre->id, $ids, true)) {
+            return collect();
+        }
+        $choisies = Unite::whereIn('id', $ids)->where('residence_id', $ancre->residence_id)
+            ->where('active', true)->with('tarifs')->orderBy('id')->get();
+        return $choisies->count() === count($ids) ? $choisies : collect();
+    }
+
     private function dateOuNull(string $valeur): ?CarbonImmutable
     {
         if (! preg_match('/^\d{4}-\d{2}-\d{2}$/', $valeur)) {
             return null;
         }
         try {
-            return CarbonImmutable::createFromFormat('!Y-m-d', $valeur) ?: null;
+            $date = CarbonImmutable::createFromFormat('!Y-m-d', $valeur);
+            return $date && $date->toDateString() === $valeur ? $date : null;
         } catch (\Throwable) {
             return null;
         }
