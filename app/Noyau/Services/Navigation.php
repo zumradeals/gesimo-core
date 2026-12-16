@@ -9,10 +9,10 @@ use App\Noyau\Models\Utilisateur;
 class Navigation
 {
     /** Pages publiques qui occupent toute la largeur (elles dessinent elles-mêmes leurs sections). */
-    public const PAGES_PLEINES = ['accueil', 'recherche', 'logement', 'hebergeur', 'a-propos', 'devenir-partenaire', 'faq', 'contact', 'conditions', 'confidentialite', 'mentions-legales', 'connexion', 'inscription', 'connexion.lien', 'invitation'];
+    public const PAGES_PLEINES = ['accueil', 'recherche', 'logement', 'etablissement', 'hebergeur', 'a-propos', 'devenir-partenaire', 'faq', 'contact', 'conditions', 'confidentialite', 'mentions-legales', 'connexion', 'inscription', 'connexion.lien', 'invitation'];
 
     /** Pages d'un compte (client, gérant) qui gardent le site public autour d'elles. */
-    public const PAGES_PUBLIQUES = ['accueil', 'recherche', 'logement', 'reserver', 'payer', 'paiement.retour', 'reservation.confirmation', 'hebergeur', 'a-propos', 'devenir-partenaire', 'faq', 'contact', 'conditions', 'confidentialite', 'mentions-legales', 'connexion', 'inscription', 'connexion.lien', 'invitation'];
+    public const PAGES_PUBLIQUES = ['accueil', 'recherche', 'logement', 'etablissement', 'reserver', 'payer', 'paiement.retour', 'reservation.confirmation', 'hebergeur', 'a-propos', 'devenir-partenaire', 'faq', 'contact', 'conditions', 'confidentialite', 'mentions-legales', 'connexion', 'inscription', 'connexion.lien', 'invitation'];
 
     /** Pages du parcours de réservation : site public autour, charte orange (contrat reservation-v3). */
     public const PAGES_RESERVATION = ['logement', 'reserver', 'payer', 'paiement.retour', 'reservation.confirmation'];
@@ -97,7 +97,7 @@ class Navigation
     {
         $menu = [
             ['libelle' => 'Accueil', 'icone' => 'maison', 'route' => 'accueil', 'actif' => ['accueil']],
-            ['libelle' => 'Logements', 'icone' => 'recherche', 'route' => 'recherche', 'actif' => ['recherche', 'logement', 'hebergeur']],
+            ['libelle' => 'Logements', 'icone' => 'recherche', 'route' => 'recherche', 'actif' => ['recherche', 'logement', 'etablissement', 'hebergeur']],
             ['libelle' => 'Réservations', 'icone' => 'calendrier', 'route' => 'mes-reservations', 'actif' => ['mes-reservations', 'reserver', 'payer', 'paiement.retour', 'reservation.confirmation', 'reservation.annuler', 'reservation.detail', 'reservation.recu', 'reservation.avis']],
             ['libelle' => 'Compte', 'icone' => 'compte', 'route' => 'compte', 'actif' => ['compte', 'profil', 'connexion', 'inscription', 'connexion.lien']],
         ];
@@ -119,7 +119,7 @@ class Navigation
     {
         return [
             ['libelle' => 'Accueil', 'route' => 'accueil', 'actif' => ['accueil']],
-            ['libelle' => 'Logements', 'route' => 'recherche', 'actif' => ['recherche', 'logement', 'hebergeur']],
+            ['libelle' => 'Logements', 'route' => 'recherche', 'actif' => ['recherche', 'logement', 'etablissement', 'hebergeur']],
             ['libelle' => 'À propos', 'route' => 'a-propos', 'actif' => ['a-propos']],
             ['libelle' => 'Devenir partenaire', 'route' => 'devenir-partenaire', 'actif' => ['devenir-partenaire']],
             ['libelle' => 'Aide', 'route' => 'faq', 'actif' => ['faq']],
