@@ -26,7 +26,7 @@ return new class extends Migration
 
         // Le groupe est vérifié AVANT la création du dossier et n'est jamais modifiable après.
         DB::unprepared(<<<'SQL'
-            CREATE FUNCTION verifier_reservation_groupe() RETURNS trigger LANGUAGE plpgsql AS $$
+            CREATE OR REPLACE FUNCTION verifier_reservation_groupe() RETURNS trigger LANGUAGE plpgsql AS $$
             DECLARE
                 nb integer;
                 nb_distinct integer;
@@ -91,7 +91,7 @@ return new class extends Migration
                 FOR EACH ROW EXECUTE FUNCTION verifier_reservation_groupe();
 
             -- La table de liens est dérivée de l'instantané ; aucun client SQL ne peut l'éditer directement.
-            CREATE FUNCTION proteger_reservation_unite() RETURNS trigger LANGUAGE plpgsql AS $$
+            CREATE OR REPLACE FUNCTION proteger_reservation_unite() RETURNS trigger LANGUAGE plpgsql AS $$
             BEGIN
                 IF TG_OP <> 'INSERT' OR pg_trigger_depth() < 2 THEN
                     RAISE EXCEPTION 'Les unités du dossier sont immuables.' USING ERRCODE = '23514';
@@ -102,7 +102,7 @@ return new class extends Migration
             CREATE TRIGGER reservation_unite_protegee BEFORE INSERT OR UPDATE OR DELETE ON reservation_unite
                 FOR EACH ROW EXECUTE FUNCTION proteger_reservation_unite();
 
-            CREATE FUNCTION proteger_etablissement_unite_groupe() RETURNS trigger LANGUAGE plpgsql AS $$
+            CREATE OR REPLACE FUNCTION proteger_etablissement_unite_groupe() RETURNS trigger LANGUAGE plpgsql AS $$
             BEGIN
                 IF NEW.residence_id IS DISTINCT FROM OLD.residence_id
                     AND EXISTS (SELECT 1 FROM reservation_unite WHERE unite_id = OLD.id) THEN
