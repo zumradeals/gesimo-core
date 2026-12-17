@@ -39,7 +39,7 @@
                 <thead><tr><th>Établissement</th><th>Catégorie</th><th>Gérant</th><th>Unités</th><th>Publication</th></tr></thead>
                 <tbody>
                     @forelse($catalogue as $r)
-                        <tr wire:key="catalogue-{{ $r->id }}"><td data-l="Établissement"><div><a class="lien-fl" href="{{ route('admin.residence', $r) }}">{{ $r->nom }}</a><small class="aide">{{ $r->commune }}</small></div></td><td data-l="Catégorie">{{ $categories[$r->categorie] ?? 'Non classé' }}</td><td data-l="Gérant">{{ $r->gerant->nom }}</td><td data-l="Unités">{{ $r->unites_count }}</td><td data-l="Publication"><span class="mr-badge {{ in_array($r->id, $publies) ? 'av5-published' : 'att' }}">{{ in_array($r->id, $publies) ? 'Publié' : 'Non publié' }}</span></td></tr>
+                        <tr wire:key="catalogue-{{ $r->id }}"><td data-l="Établissement"><div>@if($r->statut_verification === 'en_attente' && ! $r->soumise_le)<b>{{ $r->nom }}</b><small class="aide">Brouillon non soumis</small>@else<a class="lien-fl" href="{{ route('admin.residence', $r) }}">{{ $r->nom }}</a>@endif<small class="aide">{{ $r->commune }}</small></div></td><td data-l="Catégorie">{{ $categories[$r->categorie] ?? 'Non classé' }}</td><td data-l="Gérant">{{ $r->gerant->nom }}</td><td data-l="Unités">{{ $r->unites_count }}</td><td data-l="Publication"><span class="mr-badge {{ in_array($r->id, $publies) ? 'av5-published' : 'att' }}">{{ in_array($r->id, $publies) ? 'Publié' : 'Non publié' }}</span></td></tr>
                     @empty<tr><td colspan="5">Aucun établissement dans cette sélection.</td></tr>@endforelse
                 </tbody>
             </table>
