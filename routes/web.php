@@ -58,6 +58,7 @@ use App\Sejours\Livewire\Recherche;
 use App\Sejours\Livewire\ReservationsGerant;
 use App\Sejours\Livewire\ReservationTelephone;
 use App\Sejours\Livewire\VerificationGerant;
+use App\Sejours\Livewire\VueEnsembleGerant;
 use Illuminate\Support\Facades\Route;
 
 // --- Public --------------------------------------------------------------------------------
@@ -124,6 +125,7 @@ Route::middleware(['auth', 'role:gerant,personnel'])->group(function () {
     Route::get('/gerant/reservations/{reservation}/piece-identite', VoirPieceVoyageur::class)->whereNumber('reservation')->name('gerant.piece-voyageur');
 });
 Route::middleware(['auth', 'role:gerant'])->prefix('gerant')->group(function () {
+    Route::livewire('/', VueEnsembleGerant::class)->name('gerant.tableau');
     Route::livewire('/profil', ProfilGerant::class)->name('gerant.profil');
     Route::livewire('/verification', VerificationGerant::class)->name('gerant.verification');
     Route::livewire('/residences/{residence}/acces', AccesResidence::class)->whereNumber('residence')->name('gerant.residence.acces');
