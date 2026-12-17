@@ -12,7 +12,7 @@ it('les écrans de gestion du gérant prennent la présentation commune et garde
     $r->unites()->create(['nom' => 'Studio', 'type' => 'studio', 'capacite' => 2]);
 
     $ecrans = [
-        route('gerant.residences') => 'Mes résidences', route('gerant.residence', $r) => 'Résidence de test', route('gerant.profil') => 'Mon profil gérant',
+        route('gerant.residences') => 'Mes établissements', route('gerant.residence', $r) => 'Résidence de test', route('gerant.profil') => 'Mon profil gérant',
         route('gerant.argent') => 'Argent', route('gerant.mises-en-avant') => 'Mes mises en avant', route('gerant.personnel') => 'Mon personnel', route('gerant.aide') => 'Aide du gérant',
     ];
     foreach ($ecrans as $url => $titre) {
