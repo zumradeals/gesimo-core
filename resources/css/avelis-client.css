@@ -1,0 +1,56 @@
+/* AV07 — charte AVELIS, limitée aux espaces connectés des voyageurs. */
+.charte.espace-client {
+    --avelis-nuit: #143457;
+    --avelis-orange: #d9b67b;
+    --avelis-orange-texte: #143457;
+    --avelis-orange-survol: #e7cda4;
+    --avelis-ivoire: #fbfaf7;
+    --avelis-peche: #f2ebe0;
+    --avelis-gris: #526a70;
+    --avelis-trait: #e5e1d9;
+    --avelis-saisie: #b7c0c4;
+    --or: #d9b67b;
+    --color-marque-50: #fbfaf7;
+    --color-marque-100: #f2ebe0;
+    --color-marque-500: #143457;
+    --color-marque-600: #143457;
+    --color-marque-700: #102945;
+    --color-fond: #fbfaf7;
+    --color-gris-doux: #526a70;
+    --color-trait: #e5e1d9;
+    background: var(--avelis-ivoire);
+}
+.charte.espace-client .adm-cadre { background: var(--avelis-ivoire); }
+.charte.espace-client .adm-cadre > div { min-width: 0; }
+.charte.espace-client :is(.adm-side,.adm-haut) { background: var(--avelis-nuit); }
+.charte.espace-client .adm-side nav a.on { box-shadow: inset 3px 0 var(--or); background: #ffffff17; }
+.charte.espace-client :is(.adm-side,.adm-haut) :focus-visible { outline-color: var(--or); }
+.espace-client .adm-haut .av4-brand strong { font-size: 19px; }
+.espace-client .adm-haut .av4-brand small { font-size: 9px; }
+.charte.espace-client :is(.btn-pl,.btn:not(.btn-second):not(.btn-danger)) { background: #143457; color: white; border-color: #143457; box-shadow: none; }
+.charte.espace-client :is(.btn-pl,.btn:not(.btn-second):not(.btn-danger)):hover:not(:disabled) { background: #254867; }
+.charte.espace-client :is(.btn-pl,.btn-or):is(:disabled,[disabled]) { background: var(--avelis-trait); color: var(--avelis-gris); cursor: not-allowed; border-color: var(--avelis-trait); }
+.charte.espace-client .btn-or { background: #d9b67b; color: #143457; }
+.charte.espace-client .btn-or:hover:not(:disabled) { background: #e7cda4; }
+.espace-client :is(.mr-entete,.ev-centre) h1 { font: 500 clamp(27px,3.2vw,42px)/1.14 Georgia,serif; letter-spacing: -.025em; }
+.espace-client .av7-heading { padding: clamp(17px,3vw,30px); background: linear-gradient(120deg,#fff,#f3ecde); border: 1px solid var(--avelis-trait); border-radius: 18px; }
+.espace-client .av7-heading > div { min-width: 0; overflow-wrap: anywhere; }
+.espace-client .av7-heading .petit { margin-top: 6px; }
+.espace-client .mr-carte, .espace-client .ev-kpi > div { box-shadow: 0 5px 16px #14345706; }
+.espace-client .ev-kpi > div { min-width: 0; background: #f5f1e9; padding: 18px; }
+.espace-client .ev-kpi b { color: var(--avelis-nuit); font-variant-numeric: tabular-nums; }
+.espace-client :is(.mr-onglets,.ev-role) { background: #f2ebe0; }
+.espace-client .ev-raccourcis a:hover { color: #254867; text-decoration: underline; }
+.espace-client .ev-etoiles button { min-width: 0; flex: 0 1 56px; }
+.espace-client .ev-etoiles button.on { color: #926c31; }
+.espace-client .av7-compte .ev-cols { grid-template-columns: minmax(0,1fr); }
+@media(min-width:1024px) {
+    .espace-client .av7-compte .ev-cols { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); }
+    .espace-client .av7-compte .ev-cols > aside { grid-column: 1/-1; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); }
+}
+@media(max-width:699px) {
+    .espace-client .av7-heading .btn-pl { width: 100%; white-space: normal; text-align: center; }
+    .espace-client .ev-kpi > div { padding: 12px; }
+    .espace-client .ev-sejour { grid-template-columns: minmax(0,1fr); }
+    .espace-client .ev-sejour .mr-photo { max-width: 100%; }
+}

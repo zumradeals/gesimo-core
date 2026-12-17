@@ -12,8 +12,8 @@
         default => "Arrivée dans {$jours} jours",
     };
 @endphp
-<div class="mr-page ev-page">
-    <div class="mr-entete">
+<div class="mr-page ev-page av7-compte">
+    <div class="mr-entete av7-heading">
         <div>
             <h1>Bonjour {{ $prenom }}</h1>
             <p class="petit">{{ Telephone::afficher($utilisateur->telephone) }} · {{ $utilisateur->email }} · @foreach($utilisateur->roles as $r)<span class="mr-badge ev-role">{{ $r->role->libelle() }}</span> @endforeach</p>

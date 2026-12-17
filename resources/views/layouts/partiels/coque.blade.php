@@ -20,7 +20,7 @@
             @elseif($habillage === 'gerant')
                 <a class="av4-brand" href="{{ $utilisateur->aRole(\App\Noyau\Enums\Role::Gerant) ? route('gerant.tableau') : route('gerant.arrivees') }}"><strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
             @else
-                <x-ui.logo :clair="true" />
+                <a class="av4-brand" href="{{ route('compte') }}"><strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
             @endif
             @if($roleEtiquette)<span class="adm-role">Espace {{ mb_strtolower($roleEtiquette) }}</span>@endif
             <nav>
@@ -41,7 +41,7 @@
             @elseif($habillage === 'gerant')
                 <a class="av4-brand" href="{{ $utilisateur->aRole(\App\Noyau\Enums\Role::Gerant) ? route('gerant.tableau') : route('gerant.arrivees') }}"><strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
             @else
-                <x-ui.logo :clair="true" />
+                <a class="av4-brand" href="{{ route('compte') }}"><strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
             @endif<span class="max-w-[55%] truncate text-[15px] font-semibold">{{ $title ?? '' }}</span></header>
             <main class="adm-main">{{ $slot }}</main>
         </div>

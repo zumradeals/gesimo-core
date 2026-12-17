@@ -3,6 +3,7 @@
 @import './avelis-v4.css';
 @import './avelis-partenaire.css';
 @import './avelis-administration.css';
+@import './avelis-client.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
