@@ -13,6 +13,7 @@
     $roleEtiquette = ['admin' => 'Admin', 'gerant' => 'Gérant', 'client' => null][$habillage];
 @endphp
 <body class="charte min-h-screen{{ $habillage === 'client' ? ' espace-client' : (in_array($habillage, ['gerant', 'admin'], true) ? ' espace-'.$habillage : '') }}">
+    @include('presentation.banner')
     <div class="adm-cadre">
         <aside class="adm-side" aria-label="Menu de l'espace">
             @if($habillage === 'admin')

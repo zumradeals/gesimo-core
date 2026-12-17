@@ -12,6 +12,8 @@
         <div class="adm-act"><a href="{{ route('admin.journal') }}" class="btn-sec">Journal</a>@can('modifier-parametres')<a href="{{ route('admin.reglages') }}" class="btn-pl">Réglages</a>@endcan</div>
     </div>
 
+    @if($u->estSuperAdmin())@include('presentation.panel')@endif
+
     @if($u->estSuperAdmin() && ! \App\Noyau\Services\Installation::estTerminee())
         <x-ui.alerte type="attention">L'installation n'est pas terminée. <a class="font-bold underline" href="{{ route('installation') }}">Terminer l'installation</a></x-ui.alerte>
     @endif

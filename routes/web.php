@@ -162,3 +162,16 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::livewire('/controle', Controle::class)->name('admin.controle');
     Route::livewire('/mises-en-avant', MisesEnAvantAdmin::class)->name('admin.mises-en-avant');
 });
+
+Route::post('/presentation/reinitialiser', function (\Illuminate\Http\Request $request) {
+    abort_unless(\App\Presentation\Reset::enabled(), 404);
+    $u = $request->user();
+    abort_unless($u && $u->estActif() && $u->estSuperAdmin(), 403);
+    $mode = $request->validate(['mode' => 'required|in:reload,empty'])['mode'];
+    \App\Presentation\Reset::guard();
+    \Illuminate\Support\Facades\Auth::logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+    \App\Presentation\Reset::run($mode === 'empty');
+    return redirect('/');
+})->name('presentation.reset');

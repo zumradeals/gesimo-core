@@ -28,7 +28,7 @@ class GeniusPay implements FournisseurPaiement
 
     public function estConfigure(): bool
     {
-        return $this->reglage('cle_publique') !== null && $this->reglage('cle_secrete') !== null && $this->urlDeBase() !== null;
+        return ! app()->environment('demo') && $this->reglage('cle_publique') !== null && $this->reglage('cle_secrete') !== null && $this->urlDeBase() !== null;
     }
 
     public function creerPaiement(DemandePaiement $demande): PaiementCree
