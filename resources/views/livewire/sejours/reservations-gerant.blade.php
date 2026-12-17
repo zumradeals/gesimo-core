@@ -1,15 +1,15 @@
 @php $fr = fn (int $m) => \App\Noyau\Services\Format::fcfa($m); $S = \App\Sejours\Enums\StatutReservation::class; @endphp
 <div class="mr-page ev-page">
-    <div class="mr-entete"><div><h1>Réservations</h1><p class="petit">Toutes les réservations de vos résidences</p></div><a href="{{ route('gerant.arrivees') }}" class="btn-sec">Arrivées et départs du jour</a></div>
+    <div class="mr-entete"><div><h1>Réservations</h1><p class="petit">Tous les dossiers de vos établissements</p></div><a href="{{ route('gerant.arrivees') }}" class="btn-sec">Arrivées et départs du jour</a></div>
     <div class="onglets-a deux" style="max-width:520px">
         <button wire:click="$set('onglet', 'avenir')" class="{{ $onglet === 'avenir' ? 'on' : '' }}" style="border:0;background:{{ $onglet === 'avenir' ? '#fff' : 'transparent' }};padding:10px;border-radius:9px;font-weight:700;cursor:pointer;min-height:44px">À venir ({{ $nbAVenir }})</button>
         <button wire:click="$set('onglet', 'passees')" class="{{ $onglet === 'passees' ? 'on' : '' }}" style="border:0;background:{{ $onglet === 'passees' ? '#fff' : 'transparent' }};padding:10px;border-radius:9px;font-weight:700;cursor:pointer;min-height:44px">Passées ({{ $nbPassees }})</button>
     </div>
-    <div class="gq-cartes">
+    <div class="gq-cartes av4-bookings">
         @forelse($reservations as $r)
             <article class="carte-p">
                 <div class="flex items-center justify-between gap-2"><x-ui.badge-statut :statut="$r->statut" /><span class="aide">#{{ $r->id }}</span></div>
-                <h2 class="text-lg font-extrabold">{{ $r->nom_client ?? $r->client?->nom }} · {{ $r->unite->nom }}</h2>
+                <h2 class="text-lg font-extrabold">{{ $r->nom_client ?? $r->client?->nom }} · {{ $r->libelleUnites() }}</h2>
                 <p class="aide">{{ $r->unite->residence->nom }} · {{ $r->date_arrivee->translatedFormat('j M') }} → {{ $r->date_depart->translatedFormat('j M Y') }}</p>
                 <button wire:click="detail({{ $r->id }})" class="text-left text-[15px] font-semibold text-marque-600">{{ $ouverte === $r->id ? 'Masquer le détail' : 'Voir le détail' }}</button>
                 @if($ouverte === $r->id)
