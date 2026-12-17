@@ -70,7 +70,7 @@
             @if($estGerant && ! $estClient)
                 <section class="mr-carte"><h2>Votre activité de gérant</h2>
                     <p class="petit" style="margin:0">Retrouvez vos arrivées, votre calendrier et vos réservations dans l'espace gérant.</p>
-                    <a href="{{ route('gerant.arrivees') }}" class="btn-pl">Ouvrir l'espace gérant</a></section>
+                    <a href="{{ route('gerant.tableau') }}" class="btn-pl">Ouvrir l'espace gérant</a></section>
             @endif
         </div>
         @if($estClient)
