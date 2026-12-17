@@ -15,7 +15,9 @@
 <body class="charte min-h-screen{{ $habillage === 'client' ? ' espace-client' : (in_array($habillage, ['gerant', 'admin'], true) ? ' espace-'.$habillage : '') }}">
     <div class="adm-cadre">
         <aside class="adm-side" aria-label="Menu de l'espace">
-            @if($habillage === 'gerant')
+            @if($habillage === 'admin')
+                <a class="av4-brand" href="{{ route('admin.tableau') }}"><strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
+            @elseif($habillage === 'gerant')
                 <a class="av4-brand" href="{{ $utilisateur->aRole(\App\Noyau\Enums\Role::Gerant) ? route('gerant.tableau') : route('gerant.arrivees') }}"><strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
             @else
                 <x-ui.logo :clair="true" />
@@ -34,7 +36,9 @@
             </div>
         </aside>
         <div>
-            <header class="adm-haut">@if($habillage === 'gerant')
+            <header class="adm-haut">@if($habillage === 'admin')
+                <a class="av4-brand" href="{{ route('admin.tableau') }}"><strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
+            @elseif($habillage === 'gerant')
                 <a class="av4-brand" href="{{ $utilisateur->aRole(\App\Noyau\Enums\Role::Gerant) ? route('gerant.tableau') : route('gerant.arrivees') }}"><strong>AVELIS</strong><small>Une marque de C.E.T SARL</small></a>
             @else
                 <x-ui.logo :clair="true" />

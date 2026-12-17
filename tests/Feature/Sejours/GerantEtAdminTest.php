@@ -159,12 +159,18 @@ it('l\'admin voit les résidences soumises, valide avec le badge, et la résiden
     $gerant = creerUtilisateur(Role::Gerant);
     $admin = creerUtilisateur(Role::Admin);
     $residence = residenceSoumise($gerant);
-    residenceBrouillon($gerant, ['nom' => 'Brouillon non envoyé']);
+    $brouillon = residenceBrouillon($gerant, ['nom' => 'Brouillon non envoyé']);
     $vendredi = prochainVendredi();
 
     expect(app(Disponibilites::class)->rechercher($vendredi, $vendredi->addDay()))->toBeEmpty(); // invisible avant validation
 
-    Livewire::actingAs($admin)->test(ListeVerifications::class)->assertSee('Les Palmiers')->assertDontSee('Brouillon non envoyé');
+    $page = Livewire::actingAs($admin)->test(ListeVerifications::class)
+        ->assertSee('Les Palmiers')->assertSee('Brouillon non envoyé')->assertSee('Brouillon non soumis')
+        ->assertDontSee(route('admin.residence', $brouillon), false);
+    // Le brouillon apparaît uniquement dans le catalogue, pas dans la file de décision.
+    [$file, $catalogue] = explode('<section id="catalogue"', $page->html(), 2);
+    expect($file)->not->toContain('Brouillon non envoyé');
+    expect($catalogue)->toContain('Brouillon non envoyé');
     Livewire::actingAs($admin)->test(ValiderResidence::class, ['residence' => $residence])
         ->set('badge', true)->call('valider')->assertSee('Résidence validée et mise en ligne.');
 

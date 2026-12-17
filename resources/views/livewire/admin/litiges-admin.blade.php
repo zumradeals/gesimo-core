@@ -6,7 +6,7 @@
         @forelse($ouverts as $l)
             <article class="mr-carte">
                 <div class="flex items-center justify-between gap-2"><b>Litige n° {{ $l->id }}</b><span class="rounded-full bg-amber-100 px-3 py-0.5 text-[13px] font-bold text-amber-800">Ouvert</span></div>
-                <p class="aide">Réservation n° {{ $l->reservation_id }} · {{ $l->reservation->unite->nom }} ({{ $l->reservation->unite->residence->nom }}) · ouvert par {{ $l->auteur->nom }} · contre {{ $l->partieAdverse?->nom ?? '—' }}</p>
+                <p class="aide">Réservation n° {{ $l->reservation_id }} · {{ $l->reservation->libelleUnites() }} ({{ $l->reservation->unite->residence->nom }}) · ouvert par {{ $l->auteur->nom }} · contre {{ $l->partieAdverse?->nom ?? '—' }}</p>
                 <p class="rounded-xl bg-fond p-3">« {{ $l->motif }} »</p>
                 <div class="champ"><label class="etiquette" for="d{{ $l->id }}">Votre décision</label><textarea id="d{{ $l->id }}" wire:model="decisions.{{ $l->id }}" rows="3" class="saisie py-2" placeholder="Expliquez la décision aux deux parties"></textarea></div>
                 <button wire:click="clore({{ $l->id }})" wire:confirm="Clore ce litige ? Les deux parties recevront votre décision." class="btn-pl pleine">Clore le litige</button>
