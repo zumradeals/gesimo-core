@@ -111,7 +111,7 @@ it('refuse un compte suspendu, et un compte sans mot de passe', function () {
     expect(fn () => app(Connexion::class)->parMotDePasse($sansMotDePasse->telephone, '', '10.0.0.4'))->toThrow(ConnexionRefusee::class);
 });
 
-it('l\'écran de connexion fonctionne et envoie le gérant vers son calendrier', function () {
+it('l\'écran de connexion fonctionne et envoie le gérant vers sa vue d’ensemble', function () {
     $gerant = creerUtilisateur(Role::Gerant);
     $gerant->update(['mot_de_passe' => 'un-bon-mot-de-passe']);
 
@@ -119,7 +119,7 @@ it('l\'écran de connexion fonctionne et envoie le gérant vers son calendrier',
         ->set('telephone', $gerant->telephone)->set('motDePasse', 'faux')->call('seConnecter')
         ->assertSee('Téléphone ou mot de passe incorrect.')
         ->set('motDePasse', 'un-bon-mot-de-passe')->call('seConnecter')
-        ->assertRedirect(route('gerant.calendrier'));
+        ->assertRedirect(route('gerant.tableau'));
     expect(auth()->id())->toBe($gerant->id);
 });
 
