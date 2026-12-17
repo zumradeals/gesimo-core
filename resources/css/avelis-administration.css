@@ -1,0 +1,67 @@
+/* AV05 — administration AVELIS ; aucune modification des teintes de statut. */
+.charte.espace-admin {
+    --avelis-nuit: #143457;
+    --avelis-orange: #d9b67b;
+    --avelis-orange-texte: #143457;
+    --avelis-orange-survol: #e7cda4;
+    --avelis-ivoire: #fbfaf7;
+    --avelis-peche: #f2ebe0;
+    --avelis-gris: #526a70;
+    --avelis-trait: #e5e1d9;
+    --avelis-saisie: #b7c0c4;
+    --or: #d9b67b;
+    --color-marque-50: #fbfaf7;
+    --color-marque-100: #f2ebe0;
+    --color-marque-500: #143457;
+    --color-marque-600: #143457;
+    --color-marque-700: #102945;
+    --color-fond: #fbfaf7;
+    --color-trait: #e5e1d9;
+    --color-gris-doux: #526a70;
+}
+.charte.espace-admin .adm-cadre { background: #fbfaf7; }
+.charte.espace-admin :is(.adm-side,.adm-haut) { background: #143457; }
+.charte.espace-admin .adm-side nav a.on { box-shadow: inset 3px 0 #d9b67b; background: #ffffff17; }
+.espace-admin .adm-haut .av4-brand strong { font-size: 19px; }
+.espace-admin .adm-haut .av4-brand small { font-size: 9px; }
+.charte.espace-admin .btn-pl { background: #143457; color: white; border-color: #143457; box-shadow: none; }
+.charte.espace-admin .btn-pl:hover:not(:disabled) { background: #254867; }
+.espace-admin .mr-entete h1 { font: 500 clamp(27px,3.2vw,42px)/1.14 Georgia,serif; letter-spacing: -.025em; }
+.espace-admin .av5-heading { padding: clamp(17px,3vw,28px); background: linear-gradient(120deg,#fff,#f3ecde); border: 1px solid #e5e1d9; border-radius: 18px; }
+.espace-admin .av5-kicker { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #526a70; }
+.espace-admin .av5-heading h1 { margin-block: 5px; }
+.espace-admin .av5-dashboard .gq-kpi { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.espace-admin .gq-kpi .k { min-width: 0; padding: 16px; box-shadow: 0 5px 16px #14345706; }
+.espace-admin .av5-dashboard .k-i.o { background: #f2ebe0; color: #725220; }
+.espace-admin .av5-dashboard .k-i.b { background: #e9eff5; color: #143457; }
+.espace-admin .av5-dashboard .barres span:not(.zero) { background: linear-gradient(180deg,#647d83,#143457); }
+.espace-admin .av5-catalogue { display: grid; gap: 14px; padding: 18px; background: #fff; border: 1px solid #e5e1d9; border-radius: 16px; }
+.espace-admin .av5-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.espace-admin .av5-section-head h2 { font-size: 19px; font-weight: 700; }
+.espace-admin .av5-inventory { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.espace-admin .av5-inventory > div { display: grid; align-content: start; gap: 8px; padding: 15px; border-radius: 12px; background: #f5f1e9; min-width: 0; }
+.espace-admin .av5-inventory span { font-size: 13px; color: #526a70; }
+.espace-admin .av5-inventory b { color: #143457; font-size: 26px; font-variant-numeric: tabular-nums; }
+.espace-admin .av5-category { display: inline-block; background: #f2ebe0; color: #143457; padding: 5px 9px; border-radius: 7px; font-weight: 700; font-size: 13px; }
+.espace-admin .av5-published { background: #e3f6e8; color: #116b2b; }
+.espace-admin .av5-table :is(th,td) { border-bottom: 1px solid #e5e1d9; padding: 12px; text-align: left; vertical-align: top; }
+.espace-admin .av5-table th { color: #526a70; font-weight: 700; }
+.espace-admin .av5-table td small { display: block; }
+.espace-admin .tab-r td { overflow-wrap: anywhere; }
+.espace-admin .av5-catalogue-list { scroll-margin-top: 70px; }
+.espace-admin .av5-dashboard .carte-a { min-width: 0; }
+.espace-admin .av5-dashboard .tache > div { min-width: 0; overflow-wrap: anywhere; }
+@media(max-width:1050px) {
+    .espace-admin .av5-dashboard .gq-kpi { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .espace-admin .av5-dashboard .adm-2 { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width:699px) {
+    .espace-admin .av5-inventory { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .espace-admin .av5-inventory > div:last-child { grid-column: 1/-1; }
+    .espace-admin .av5-inventory > div { padding: 12px; }
+    .espace-admin .av5-section-head .champ { width: 100%; }
+    .espace-admin .tab-r td { white-space: normal; min-width: 0; flex-wrap: wrap; }
+    .espace-admin .tab-r td::before { flex-shrink: 1; max-width: 45%; }
+    .espace-admin .tab-r td > * { min-width: 0; }
+    .espace-admin .av5-dashboard .tab-r tr { border: 1px solid #e5e1d9; }
+}
