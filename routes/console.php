@@ -17,3 +17,8 @@ Schedule::command(EnvoyerRappelsPiece::class)->dailyAt('09:05')->withoutOverlapp
 
 // Mise en avant : les périodes dépassées passent « Terminée » (l'annonce redevenait déjà normale à la date de fin).
 Schedule::call(fn () => app(MiseEnAvantService::class)->ranger())->name('mises-en-avant-ranger')->hourly()->withoutOverlapping();
+
+\Illuminate\Support\Facades\Artisan::command('presentation:reset {--empty}', function () {
+    \App\Presentation\Reset::run((bool) $this->option('empty'));
+    $this->info('Instance DÉMO reconstruite.');
+})->purpose('Reconstruire exclusivement la base de présentation dédiée');

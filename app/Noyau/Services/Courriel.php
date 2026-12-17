@@ -21,6 +21,11 @@ class Courriel
     /** À rappeler avant chaque envoi et chaque tâche d'arrière-plan : les réglages peuvent avoir changé. */
     public static function appliquerLesReglages(): void
     {
+        if (app()->environment('demo')) {
+            config(['mail.default' => 'array']);
+            return;
+        }
+
         $hote = Parametres::obtenir('email.hote');
 
         if ($hote === null || $hote === '') {
