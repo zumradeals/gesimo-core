@@ -23,7 +23,7 @@
             <h2>Reverser à {{ $gerant->nom }}</h2>
             <p class="aide">Numéro Mobile Money du gérant : {{ \App\Noyau\Services\Telephone::afficher($gerant->telephone) }}</p>
             <table class="w-full text-[15px]"><thead><tr class="border-b border-trait text-left"><th class="p-1">Séjour</th><th class="p-1 text-right">Part</th></tr></thead><tbody>
-                @foreach($choisi as $l)<tr class="border-b border-dashed border-trait"><td class="p-1">{{ $l->reservation->nom_client ?? 'Réservation' }} #{{ $l->reservation_id }} · {{ $l->reservation->date_arrivee->translatedFormat('j M') }}<br><span class="aide">{{ $l->reservation->unite->nom }}</span></td><td class="p-1 text-right">{{ number_format($l->montant, 0, ',', ' ') }}</td></tr>@endforeach
+                @foreach($choisi as $l)<tr class="border-b border-dashed border-trait"><td class="p-1">{{ $l->reservation->nom_client ?? 'Réservation' }} #{{ $l->reservation_id }} · {{ $l->reservation->date_arrivee->translatedFormat('j M') }}<br><span class="aide">{{ $l->reservation->libelleUnites() }}</span></td><td class="p-1 text-right">{{ number_format($l->montant, 0, ',', ' ') }}</td></tr>@endforeach
             </tbody></table>
             <div class="flex justify-between text-lg"><b>Montant à envoyer</b><b>{{ $fr((int) $choisi->sum('montant')) }}</b></div>
             <div class="champ"><label class="etiquette" for="ref">Référence de l'envoi Mobile Money</label><input id="ref" wire:model="reference" class="saisie" placeholder="Ex. MM-48213"></div>
