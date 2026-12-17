@@ -31,6 +31,7 @@ class ToutesLesReservations extends Component
 
     public function render()
     {
+        Gate::authorize('voir-comptabilite');
         $filtre = StatutReservation::tryFrom($this->statut);
 
         return view('livewire.admin.toutes-les-reservations', [
