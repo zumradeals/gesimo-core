@@ -16,6 +16,11 @@
         <x-ui.alerte type="attention">L'installation n'est pas terminée. <a class="font-bold underline" href="{{ route('installation') }}">Terminer l'installation</a></x-ui.alerte>
     @endif
 
+    <section class="av5-catalogue" aria-label="Rattachement institutionnel">
+        <div class="av5-section-head"><h2>C.E.T SARL · Immobilier &amp; Patrimoine</h2><a href="{{ config('institution.cetsarl_url') }}" rel="noreferrer" class="lien-fl">Site institutionnel →</a></div>
+        <p class="petit">Les établissements, réservations et paiements AVELIS sont administrés dans cet espace, indépendamment de la gestion immobilière C.E.T.</p>
+    </section>
+
     <div class="kpi gq-kpi">
         <div class="k"><span class="k-i v"><x-ui.icone nom="alerte" classe="ic" /></span><b>{{ $total }}</b><span>À traiter</span><small>{{ $detailTotal ?: 'rien en attente' }}</small></div>
         <a href="{{ route('admin.reservations') }}" class="k"><span class="k-i b"><x-ui.icone nom="liste" classe="ic" /></span><b>{{ $resa7 }}</b><span>Réservations (7 jours)</span><small class="var {{ $resa7Evolution > 0 ? 'hausse' : ($resa7Evolution < 0 ? 'baisse' : '') }}">{{ $resa7Evolution === 0 ? 'stable vs semaine passée' : $signe($resa7Evolution).' vs semaine passée' }}</small></a>

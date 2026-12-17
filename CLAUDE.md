@@ -14,6 +14,8 @@ Le moteur AV02-B est décrit dans `docs/contrats/avelis-av02-b.md` : dossier mul
 
 AV04 : espace partenaire et lecture opérationnelle des dossiers groupés (`docs/contrats/avelis-av04.md`). AV05 : administration et catalogue des établissements (`docs/contrats/avelis-av05.md`). Les circuits de vérification, de paiement et de décision administrative restent les mêmes. Les compteurs de catalogue ne représentent jamais une disponibilité datée.
 
+AV08 : rattachement institutionnel et liens réciproques (`docs/contrats/avelis-av08.md`). L’accès depuis la Direction CET ne confère aucun droit dans AVELIS ; aucun SSO, transfert de données ni agrégation financière implicite.
+
 ## Pile technique (imposée)
 PHP 8.3+, Laravel, Livewire, Alpine.js, Tailwind CSS, PostgreSQL. Outils natifs de Laravel : scheduler (expiration des
 réservations), files d'attente (e-mails, webhooks), policies (droits), migrations, tests (Pest).
