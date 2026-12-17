@@ -53,7 +53,7 @@ class Navigation
             return ['menu' => self::admin($u), 'bas' => self::ADMIN_BAS, 'libelles' => ['admin.tableau' => 'Tableau', 'admin.residences' => 'Résidences'], 'role' => $u->estSuperAdmin() ? 'Super-administrateur' : 'Administrateur'];
         }
         if ($habillage === 'gerant') {
-            return ['menu' => self::gerant($u), 'bas' => $u->aRole(Role::Gerant) ? ['gerant.arrivees', 'gerant.calendrier', 'gerant.argent', 'gerant.residences'] : ['gerant.arrivees', 'gerant.calendrier'], 'libelles' => ['gerant.arrivees' => 'Aujourd\'hui', 'gerant.residences' => 'Résidences'], 'role' => $u->aRole(Role::Gerant) ? 'Gérant' : 'Personnel'];
+            return ['menu' => self::gerant($u), 'bas' => $u->aRole(Role::Gerant) ? ['gerant.tableau', 'gerant.residences', 'gerant.calendrier', 'gerant.reservations'] : ['gerant.arrivees', 'gerant.calendrier'], 'libelles' => ['gerant.arrivees' => 'Aujourd\'hui', 'gerant.residences' => 'Établissements', 'gerant.tableau' => 'Vue d’ensemble', 'gerant.calendrier' => 'Disponibilités'], 'role' => $u->aRole(Role::Gerant) ? 'Gérant' : 'Personnel'];
         }
 
         return ['menu' => self::client(), 'bas' => ['compte', 'mes-reservations', 'recherche', 'faq', 'profil'], 'libelles' => ['compte' => 'Accueil', 'mes-reservations' => 'Réservations', 'recherche' => 'Chercher', 'profil' => 'Profil'], 'role' => 'Client'];
@@ -64,12 +64,13 @@ class Navigation
     {
         $menu = [
             ['libelle' => 'Aujourd\'hui', 'icone' => 'porte', 'route' => 'gerant.arrivees', 'actif' => ['gerant.arrivees']],
-            ['libelle' => 'Calendrier', 'icone' => 'calendrier', 'route' => 'gerant.calendrier', 'actif' => ['gerant.calendrier', 'gerant.telephone']],
+            ['libelle' => 'Disponibilités', 'icone' => 'calendrier', 'route' => 'gerant.calendrier', 'actif' => ['gerant.calendrier', 'gerant.telephone']],
         ];
         if ($u->aRole(Role::Gerant)) {
+            array_unshift($menu, ['libelle' => 'Vue d’ensemble', 'icone' => 'maison', 'route' => 'gerant.tableau', 'actif' => ['gerant.tableau']]);
             $menu[] = ['libelle' => 'Réservations', 'icone' => 'liste', 'route' => 'gerant.reservations', 'actif' => ['gerant.reservations', 'gerant.probleme']];
             $menu[] = ['libelle' => 'Argent', 'icone' => 'argent', 'route' => 'gerant.argent', 'actif' => ['gerant.argent']];
-            $menu[] = ['libelle' => 'Mes résidences', 'icone' => 'batiment', 'route' => 'gerant.residences', 'actif' => ['gerant.residences', 'gerant.residence.nouvelle', 'gerant.residence', 'gerant.residence.acces']];
+            $menu[] = ['libelle' => 'Mes établissements', 'icone' => 'batiment', 'route' => 'gerant.residences', 'actif' => ['gerant.residences', 'gerant.residence.nouvelle', 'gerant.residence', 'gerant.residence.acces']];
             $menu[] = ['libelle' => 'Mon profil gérant', 'icone' => 'compte', 'route' => 'gerant.profil', 'actif' => ['gerant.profil', 'gerant.profil.apercu']];
             $menu[] = ['libelle' => 'Ma vérification', 'icone' => 'bouclier', 'route' => 'gerant.verification', 'actif' => ['gerant.verification']];
             $menu[] = ['libelle' => 'Mises en avant', 'icone' => 'etoile', 'route' => 'gerant.mises-en-avant', 'actif' => ['gerant.mises-en-avant', 'gerant.mise-en-avant.acheter', 'gerant.mise-en-avant.retour']];

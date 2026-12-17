@@ -98,7 +98,7 @@ class Connexion extends Component
     {
         $defaut = match (true) {
             $utilisateur->estAdmin() => route('admin.tableau'),
-            $utilisateur->aRole(Role::Gerant) => route('gerant.calendrier'),
+            $utilisateur->aRole(Role::Gerant) => route('gerant.tableau'),
             default => route('accueil'),
         };
 

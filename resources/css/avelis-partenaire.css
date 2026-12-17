@@ -1,0 +1,75 @@
+/* AV04 — charte professionnelle, confinée à l'espace gérant/personnel. */
+.espace-gerant {
+    --avelis-nuit:#143457;
+    --avelis-orange:#d9b67b;
+    --avelis-orange-texte:#143457;
+    --avelis-orange-survol:#e7cda4;
+    --avelis-ivoire:#fbfaf7;
+    --avelis-peche:#f2ebe0;
+    --avelis-gris:#526a70;
+    --avelis-trait:#e5e1d9;
+    --avelis-saisie:#b7c0c4;
+    --or:#d9b67b;
+    --color-marque-50:#fbfaf7;
+    --color-marque-100:#f2ebe0;
+    --color-marque-500:#143457;
+    --color-marque-600:#143457;
+    --color-marque-700:#102945;
+    --color-trait:#e5e1d9;
+    --color-gris-doux:#526a70;
+}
+.charte.espace-gerant .adm-cadre { background:#fbfaf7; }
+.charte.espace-gerant :is(.adm-side,.adm-haut) { background:#143457; }
+.charte.espace-gerant .adm-side nav a.on { box-shadow:inset 3px 0 #d9b67b; background:#ffffff17; }
+.espace-gerant :is(.adm-side,.adm-haut) :focus-visible { outline-color:#d9b67b; }
+.av4-brand { display:grid; gap:3px; color:white; line-height:1.1; text-decoration:none; }
+.av4-brand strong { font:600 26px Georgia,serif; letter-spacing:.16em; }
+.av4-brand small { color:#ecddbf; font-size:10px; }
+.espace-gerant .adm-haut .av4-brand strong { font-size:19px; }
+.espace-gerant .adm-haut .av4-brand small { font-size:9px; }
+.charte.espace-gerant :is(.btn-pl,.btn:not(.btn-second):not(.btn-danger)) { background:#143457; color:white; border-color:#143457; box-shadow:none; }
+.charte.espace-gerant :is(.btn-pl,.btn:not(.btn-second):not(.btn-danger)):hover:not(:disabled) { background:#254867; }
+.charte.espace-gerant .btn-or { background:#d9b67b; color:#143457; }
+.espace-gerant .mr-entete h1, .espace-gerant .av4-welcome h1 { font:500 clamp(28px,3.2vw,42px)/1.14 Georgia,serif; letter-spacing:-.025em; }
+.espace-gerant .mr-entete .petit { margin-top:5px; }
+.espace-gerant .onglets-a { background:#f2ebe0; }
+.espace-gerant .cal-g > div { min-width:0; overflow-wrap:anywhere; }
+.espace-gerant .av4-dashboard { gap:20px; }
+.av4-welcome { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:clamp(17px,3vw,30px); background:linear-gradient(120deg,#fff,#f3ecde); border:1px solid #e5e1d9; border-radius:18px; }
+.av4-welcome h1 { margin:5px 0 8px; }
+.av4-welcome p { color:#526a70; }
+.av4-kicker { font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:#526a70; font-weight:700; }
+.av4-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.av4-stat { display:grid; align-content:start; gap:8px; min-width:0; border-radius:16px; border:1px solid #e5e1d9; background:#fff; padding:18px; color:#143457; text-decoration:none; box-shadow:0 5px 16px #14345706; }
+a.av4-stat:hover { border-color:#b28a4e; }
+.av4-stat-icon,.av4-trip-icon { display:grid; place-items:center; width:42px; height:42px; background:#e6efea; color:#466f63; border-radius:12px; }
+.av4-stat-icon.av4-stat-blue,.av4-trip-icon { background:#e9eff5; color:#143457; }
+.av4-stat-icon.av4-stat-sand { background:#f2ebe0; color:#725220; }
+.av4-stat > span:not(.av4-stat-icon) { font-size:14px; font-weight:650; }
+.av4-stat strong { font-size:clamp(22px,2.5vw,33px); line-height:1.15; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.av4-stat small { color:#526a70; font-size:12px; line-height:1.4; }
+.av4-dash-grid { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:16px; align-items:start; }
+.av4-dash-side { display:grid; gap:16px; min-width:0; }
+.av4-panel { min-width:0; display:grid; gap:16px; background:#fff; border:1px solid #e5e1d9; border-radius:16px; padding:18px; }
+.av4-panel-head { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.av4-panel h2 { font-size:19px; font-weight:700; }
+.av4-panel-head small { color:#526a70; }
+.av4-panel-head a { font-size:13px; }
+.av4-activity { display:grid; }
+.av4-trip { display:grid; grid-template-columns:42px minmax(0,1fr) auto; gap:12px; align-items:center; border-top:1px solid #e5e1d9; padding-block:13px; }
+.av4-trip p { color:#526a70; font-size:13px; margin-top:3px; overflow-wrap:anywhere; }
+.av4-trip b { overflow-wrap:anywhere; }
+.av4-empty { display:grid; gap:8px; place-items:center; text-align:center; padding:36px 8px; color:#526a70; }
+.av4-empty .ic { width:35px; height:35px; }
+.av4-today { display:flex; justify-content:space-between; gap:12px; padding-bottom:10px; border-bottom:1px solid #e5e1d9; }
+.av4-today strong { font-size:19px; }
+.av4-links a { display:flex; align-items:center; gap:10px; min-height:44px; border-bottom:1px solid #e5e1d9; padding-bottom:5px; color:#143457; font-weight:600; }
+.av4-links a span { margin-left:auto; }
+.av4-property-card { min-width:0; }
+.av4-property-card h2 { overflow-wrap:anywhere; }
+.av4-property-card > div.flex { flex-wrap:wrap; }
+.av4-property-photo { height:154px; border-radius:10px; overflow:hidden; background:#f2ebe0; }
+.av4-category { justify-self:start; padding:5px 9px; background:#f2ebe0; color:#143457; border-radius:7px; font-size:12px; font-weight:700; }
+.av4-bookings h2 { overflow-wrap:anywhere; }
+@media(max-width:1140px) { .av4-dash-grid { grid-template-columns:minmax(0,1fr); } .av4-dash-side { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) { .av4-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .av4-stat:last-child { grid-column:1/-1; } .av4-stat { padding:14px; } .av4-dash-side { grid-template-columns:minmax(0,1fr); } .av4-panel { padding:14px; } .av4-trip { grid-template-columns:36px minmax(0,1fr); } .av4-trip > :last-child { grid-column:2; justify-self:start; } .av4-trip-icon { width:36px;height:36px; } .av4-welcome .btn-pl { width:100%; white-space:normal; } .espace-gerant .adm-bas a span { white-space:normal; font-size:10px; } }

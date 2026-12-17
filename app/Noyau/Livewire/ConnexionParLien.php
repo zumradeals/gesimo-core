@@ -38,7 +38,7 @@ class ConnexionParLien extends Component
             return null;
         }
 
-        return redirect()->intended($utilisateur->aRole(Role::Gerant) ? route('gerant.calendrier') : route('accueil'));
+        return redirect()->intended($utilisateur->aRole(Role::Gerant) ? route('gerant.tableau') : route('accueil'));
     }
 
     public function render()

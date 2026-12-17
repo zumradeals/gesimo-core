@@ -1,5 +1,5 @@
 <div class="mr-page ev-page">
-    <div class="mr-entete"><div><h1>Calendrier</h1></div></div>
+    <div class="mr-entete"><div><h1>Calendrier</h1><p class="petit">Disponibilités et occupations, unité par unité.</p></div></div>
 
     @if($residences->isEmpty())
         <div class="carte-p">
@@ -71,6 +71,7 @@
                     <div class="flex items-start justify-between gap-2 border-b border-dashed border-trait pb-2">
                         <div>
                             <p class="font-bold">{{ $r->client?->nom ?? $r->nom_client }}</p>
+                            @if($r->details_unites !== null)<p class="aide">{{ $r->libelleUnites() }} · Dossier groupé #{{ $r->id }}</p>@endif
                             <p class="aide">{{ $r->date_arrivee->translatedFormat('j M') }} → {{ $r->date_depart->translatedFormat('j M') }} · <x-ui.badge-statut :statut="$r->statut" /></p>
                         </div>
                         @if($r->origine === 'hors_plateforme' && $peutSaisirTelephone)

@@ -29,7 +29,7 @@
         @forelse($attendues as $a)
             <article class="carte-p">
                 <div><x-ui.badge-statut :statut="$a->statut" /></div>
-                <h3 class="text-lg font-extrabold">{{ $a->client?->nom }} · {{ $a->unite->nom }}</h3>
+                <h3 class="text-lg font-extrabold">{{ $a->client?->nom }} · {{ $a->libelleUnites() }}</h3>
                 <p class="aide">{{ $a->nombre_personnes }} pers. · {{ $a->date_arrivee->translatedFormat('j M') }} → {{ $a->date_depart->translatedFormat('j M') }}@if($a->client) · {{ \App\Noyau\Services\Telephone::afficher($a->client->telephone) }}@endif</p>
                 @include('livewire.sejours.partiels.voyageur-gerant', ['r' => $a])
                 @if($a->statut === \App\Sejours\Enums\StatutReservation::Confirmee)
@@ -56,7 +56,7 @@
         @forelse($presents as $p)
             <article class="carte-p">
                 <div><x-ui.badge-statut :statut="$p->statut" /></div>
-                <h3 class="text-lg font-extrabold">{{ $p->client?->nom }} · {{ $p->unite->nom }}</h3>
+                <h3 class="text-lg font-extrabold">{{ $p->client?->nom }} · {{ $p->libelleUnites() }}</h3>
                 <p class="aide">Départ prévu le {{ $p->date_depart->translatedFormat('D j M') }}{{ $p->date_depart->isSameDay($jourDate) ? ' (aujourd\'hui)' : '' }}</p>
                 <button wire:click="depart({{ $p->id }})" wire:loading.attr="disabled" class="btn btn-bloc mt-1">Enregistrer le départ</button>
             </article>
