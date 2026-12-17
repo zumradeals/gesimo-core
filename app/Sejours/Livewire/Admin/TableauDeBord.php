@@ -8,6 +8,7 @@ use App\Sejours\Enums\StatutReservation;
 use App\Sejours\Models\Litige;
 use App\Sejours\Models\Reservation;
 use App\Sejours\Models\Residence;
+use App\Sejours\Models\Unite;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -23,6 +24,7 @@ class TableauDeBord extends Component
 
     public function render()
     {
+        Gate::authorize('voir-verifications');
         $ligne = fn () => Reservation::where('origine', 'plateforme')->where('created_at', '>=', now()->subDays(30));
         $enLigne = max(1, $ligne()->count());
         $semaine = now()->subDays(7);
@@ -41,6 +43,9 @@ class TableauDeBord extends Component
         });
 
         return view('livewire.admin.tableau-de-bord', [
+            'nbEtablissements' => Residence::count(),
+            'nbPublies' => Residence::publiee()->count(),
+            'nbUnitesActives' => Unite::where('active', true)->whereHas('residence', fn ($q) => $q->publiee())->count(),
             'aValider' => Residence::where('statut_verification', 'en_attente')->whereNotNull('soumise_le')->orderBy('soumise_le')->limit(5)->get(),
             'nbAValider' => Residence::where('statut_verification', 'en_attente')->whereNotNull('soumise_le')->count(),
             'litiges' => Litige::where('statut', 'ouvert')->with('reservation.unite')->orderBy('id')->limit(5)->get(),
