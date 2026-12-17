@@ -155,8 +155,8 @@ it('le personnel ne peut pas retirer un blocage ni annuler une réservation de l
 it('chaque rôle voit son propre menu : menu latéral sur ordinateur, menu du bas sur téléphone, jamais le site public autour', function () {
     $this->get('/')->assertOk()->assertSee('Se connecter')->assertSee('aria-label="Menu principal"', false)->assertDontSee('Mes réservations');
     $this->actingAs(creerUtilisateur(Role::Client))->get('/mes-reservations')->assertSee('Mes réservations')->assertSee('Chercher un logement')->assertSee('Mon profil')->assertDontSee('Calendrier')->assertDontSee('class="site-f"', false);
-    $this->actingAs(creerUtilisateur(Role::Gerant))->get('/gerant/residences')->assertSee('Calendrier')->assertSee('Mes résidences')->assertSee('Aujourd\'hui')->assertSee('Argent')->assertDontSee('Mes réservations')->assertDontSee('class="site-f"', false);
-    $this->actingAs(creerUtilisateur(Role::Personnel))->get('/gerant/calendrier')->assertSee('Calendrier')->assertDontSee('Argent')->assertDontSee('Mes résidences');
+    $this->actingAs(creerUtilisateur(Role::Gerant))->get('/gerant/residences')->assertSee('Vue d’ensemble')->assertSee('Disponibilités')->assertSee('Mes établissements')->assertSee('Aujourd\'hui')->assertSee('Argent')->assertDontSee('Mes réservations')->assertDontSee('class="site-f"', false);
+    $this->actingAs(creerUtilisateur(Role::Personnel))->get('/gerant/calendrier')->assertSee('Calendrier')->assertSee('Disponibilités')->assertDontSee('Vue d’ensemble')->assertDontSee('Argent')->assertDontSee('Mes établissements');
     $this->actingAs(creerUtilisateur(Role::Admin))->get('/admin/residences')->assertSee('Tableau de bord')->assertSee('Paiements')->assertSee('Reversements')->assertSee('Contrôle');
 });
 
@@ -175,7 +175,7 @@ it('toutes les pages s\'affichent sans erreur pour la bonne personne', function 
         $this->actingAs($client)->get(route($route))->assertOk();
     }
     $this->actingAs($client)->get(route('reserver', ['unite' => $unite->id] + $q))->assertOk()->assertSee('Continuer vers le paiement')->assertSee('Quelques informations avant de payer');
-    foreach (['gerant.residences', 'gerant.residence.nouvelle', 'gerant.calendrier', 'gerant.telephone', 'gerant.personnel'] as $route) {
+    foreach (['gerant.tableau', 'gerant.residences', 'gerant.residence.nouvelle', 'gerant.calendrier', 'gerant.telephone', 'gerant.personnel'] as $route) {
         $this->actingAs($gerant)->get(route($route))->assertOk();
     }
     $this->actingAs($gerant)->get(route('gerant.residence', $unite->residence))->assertOk();
