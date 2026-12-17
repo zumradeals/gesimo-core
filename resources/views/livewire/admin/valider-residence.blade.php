@@ -10,14 +10,15 @@
             <div class="mr-carte">
                 <p class="aide">Gérant : {{ $r->gerant->nom }} · {{ \App\Noyau\Services\Telephone::afficher($r->gerant->telephone) }} · {{ $r->gerant->email }}</p>
                 @if($r->gerant->profilGerant)<a class="font-semibold text-marque-600 underline" href="{{ route('admin.gerant', $r->gerant->profilGerant) }}">Contrôler le dossier d’identité du gérant →</a><p class="aide">Identité : {{ $r->gerant->profilGerant->identiteValidee() ? 'validée' : 'à valider' }} · Gérant vérifié : {{ $r->gerant->profilGerant->estVerifie() ? 'oui' : 'pas encore' }}</p>@else<p class="erreur-champ">Le dossier d’identité du gérant doit être complété.</p>@endif
+                <p><span class="av5-category">{{ \App\Sejours\Models\Residence::CATEGORIES[$r->categorie] ?? 'Non classé' }}</span></p>
                 <p>{{ $r->commune }}@if($r->quartier), {{ $r->quartier }}@endif</p>
                 <p class="aide !text-[15px]">Paiement : {{ $r->mode_paiement === 'acompte' ? 'acompte de '.$r->pourcentage_acompte.' %' : 'tout en ligne' }} · annulation {{ $r->politique_annulation }}</p>
                 @if($r->reglement)<p class="aide !text-[15px]">Règlement : {{ $r->reglement }}</p>@endif
             </div>
             <div class="mr-carte"><h2 class="mb-2 font-extrabold">Photos</h2>
                 <div class="grid grid-cols-2 gap-2 md:grid-cols-4">@forelse($r->photos as $p)<img src="{{ $p->urlMiniature() }}" alt="Photo de la résidence" width="480" height="320" class="h-28 w-full rounded-lg object-cover" loading="lazy" decoding="async">@empty<p class="aide">Aucune photo.</p>@endforelse</div></div>
-            <div class="mr-carte"><h2 class="mb-2 font-extrabold">Logements</h2>
-                @foreach($r->unites as $u)<div class="flex justify-between border-b border-dashed border-trait py-1.5"><span>{{ $u->nom }} <span class="aide">({{ $u->type }}, {{ $u->capacite }} pers.)</span></span><span>{{ ($p = $u->tarifs->firstWhere('type_periode', 'standard')) ? $fr($p->prix_nuit) : 'sans prix' }}</span></div>@endforeach</div>
+            <div class="mr-carte"><h2 class="mb-2 font-extrabold">Logements et unités physiques ({{ $r->unites->count() }})</h2><p class="aide">Vérifiez que les unités vendues séparément ne se recouvrent pas (par exemple une villa entière et ses chambres).</p>
+                @foreach($r->unites as $u)<div class="flex justify-between border-b border-dashed border-trait py-1.5"><span>{{ $u->nom }} <span class="aide">({{ $u->type }}, {{ $u->capacite }} pers. · {{ $u->active ? 'active' : 'inactive' }})</span></span><span>{{ ($p = $u->tarifs->firstWhere('type_periode', 'standard')) ? $fr($p->prix_nuit) : 'sans prix' }}</span></div>@endforeach</div>
             <div class="mr-carte"><h2>Contrat de bail <span class="mr-badge att">Obligatoire</span></h2>
                 @forelse($r->documents->where('type', 'justificatif_droit_gestion')->whereNull('remplace_le') as $d)
                     <div class="grid gap-2 border-b border-trait py-3"><b>{{ $d->libelle() }}</b><p class="aide">{{ $d->statut }}</p><a href="{{ route('admin.document', $d) }}" target="_blank" rel="noopener" class="font-semibold text-marque-600 underline">Consulter le document privé ↗</a><button class="btn-sec" wire:click="refuserJustificatif({{ $d->id }})">Refuser ce document seul</button></div>
