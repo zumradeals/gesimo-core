@@ -1,0 +1,7 @@
+# AV08 — Rattachement institutionnel AVELIS / C.E.T SARL
+
+AVELIS est une marque du pôle Immobilier & Patrimoine de C.E.T SARL. Les deux plateformes gardent leur autonomie technique : aucun transfert de données, aucune API, aucune authentification commune, aucune consolidation comptable ni partage de secrets. Les liens HTTPS sont de simples liens de navigation, sans identifiant ni jeton. Les domaines actuels demeurent temporaires et sont centralisés dans config/institution.php. Le module de location résidentielle reste hors AVELIS.
+
+C.E.T présente AVELIS dans la section Immobilier de l'accueil, la page Immobilier, le pôle auquel le métier Immobilier est rattaché et le pied de page lorsque le métier est effectivement visible. Si le métier ou son pôle est masqué, la passerelle publique disparaît. Une inactivation commerciale ne coupe pas AVELIS : le lien n'est pas une demande CET. L'espace Direction dispose d'un lien vers /admin d'AVELIS, qui exige les habilitations AVELIS habituelles. Aucun indicateur à distance n'est simulé. AVELIS présente C.E.T dans son pied de page, sa page À propos et son administration ; les textes légaux et personnalisations éditoriales existants demeurent prioritaires.
+
+Recette : tests isolés sur les deux bases PostgreSQL de test, contrôle visuel à 1366 et 390 px, navigation croisée sur les deux sites et vérification que l'accès direct à l'administration reste protégé. Aucun changement de migration, de dépendance, de Nginx ni de politique d'indexation. Pas de GO PUBLIC.

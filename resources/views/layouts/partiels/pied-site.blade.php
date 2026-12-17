@@ -9,7 +9,7 @@
     $colonnes = [
         'Explorer' => [['Les logements', route('recherche')], ['Comment ça marche', route('accueil').'#comment'], ['À propos', route('a-propos')]],
         'Vous accompagner' => [['Aide et questions fréquentes', route('faq')], ['Contact', route('contact')], ['Devenir gérant partenaire', route('devenir-partenaire')], ['Mon compte', route('compte')]],
-        'Informations' => [['Conditions générales', route('conditions')], ['Politique de confidentialité', route('confidentialite')], ['Mentions légales', route('mentions-legales')]],
+        'Informations' => [['Conditions générales', route('conditions')], ['Politique de confidentialité', route('confidentialite')], ['Mentions légales', route('mentions-legales')], ['C.E.T SARL — site institutionnel', config('institution.cetsarl_url')]],
     ];
     $icones = [
         'facebook' => 'M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5A.5.5 0 0 1 14.5 8Z',
@@ -32,7 +32,7 @@
             <small>© {{ now()->year }} AVELIS</small>
         </div>
         <div class="ah-footer-infos">
-            <a href="https://cetsarl.dgafrique.com">Pôle Immobilier &amp; Patrimoine · C.E.T SARL</a><nav aria-label="Informations légales"><a href="{{ route('confidentialite') }}">Confidentialité</a> · <a href="{{ route('mentions-legales') }}">Mentions légales</a></nav>
+            <a href="{{ config('institution.cetsarl_url') }}" rel="noreferrer">Pôle Immobilier &amp; Patrimoine · C.E.T SARL</a><nav aria-label="Informations légales"><a href="{{ route('confidentialite') }}">Confidentialité</a> · <a href="{{ route('mentions-legales') }}">Mentions légales</a></nav>
             @if($tel || $mail || $adresse || $wa || $reseaux || $legale)
             <details><summary>Coordonnées et informations de l’éditeur</summary>
                 <div class="f-contact">
